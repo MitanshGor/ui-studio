@@ -47,14 +47,21 @@ Nothing asks for a key or password in chat.
 
 ## Install
 
-From GitHub, replacing OWNER with the account that holds this repo:
+In a terminal:
 
 ```
-claude plugin marketplace add OWNER/ui-studio
+claude plugin marketplace add MitanshGor/ui-studio
 claude plugin install ui-studio@ui-studio
 ```
 
-From a folder on your computer, use its path in place of `OWNER/ui-studio`. For a private repo, sign in to GitHub on that computer first.
+If you're already inside Claude Code, use these instead:
+
+```
+/plugin marketplace add MitanshGor/ui-studio
+/plugin install ui-studio@ui-studio
+```
+
+From a folder on your computer, use its path in place of `MitanshGor/ui-studio`. For a private repo, sign in to GitHub on that computer first.
 
 If you installed these skills separately before, remove those copies so they do not start by themselves.
 
