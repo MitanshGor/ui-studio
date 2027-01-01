@@ -1,12 +1,64 @@
 # UI Studio
 
-One Claude plugin for websites and apps that look and feel expensive. It covers research, design, motion, 3D, components and testing, with 125 live examples to choose from.
+**See it. Pick it. Build it.**
 
-**[Try every feature in your browser](https://claude.ai/artifact/3TFUup1AefZJ7A5S4hGrJA)**. No install needed.
+Describing an animation in words is hard. UI Studio gives Claude a board of 125 live examples instead. Try them, tick the ones you want, copy the brief, and Claude builds from working code.
+
+**[Open the live board](https://claude.ai/artifact/3TFUup1AefZJ7A5S4hGrJA)** · no install needed · free and open source
 
 [![The labs board with the Foundations hero open](docs/board.jpg)](https://claude.ai/artifact/3TFUup1AefZJ7A5S4hGrJA)
 
-[Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Change an existing app](#change-the-look-of-an-existing-app) · [Setup](#setup) · [Problems](#if-something-goes-wrong) · [Licence](#licence)
+```
+/plugin marketplace add MitanshGor/ui-studio
+/plugin install ui-studio@ui-studio
+```
+
+[Why UI Studio](#why-ui-studio) · [From pick to page](#from-pick-to-page) · [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Setup](#setup) · [Licence](#licence)
+
+## Why UI Studio
+
+**You choose by looking.** "Make it feel premium" means something different to everyone. A live example does not. Compare up to four effects side by side before any code is written.
+
+**The same scene, ten ways.** One character, shown in 10 animation styles and 10 render passes. You compare the style, not the artwork.
+
+**One lead per job.** Design skills often contradict each other when several are installed. UI Studio includes several popular ones, keeps them quiet, and picks one to lead each task.
+
+**It knows when to stop.** One signature effect per page. Ask for ten and it suggests the one or two that fit, because using them all makes a page slower and cheaper-looking.
+
+**It starts before the pixels.** 43 research and planning techniques help you find out what to build, and whether it worked.
+
+**It is built for real visitors.** Page effects and small interactions follow reduced-motion settings and can be used by keyboard. 3D scenes fall back to WebGL in browsers without WebGPU.
+
+![Six of the 3D techniques: cloth, procedural forest, emissive bloom, reflections, particles and a crowd](docs/techniques.jpg)
+
+## From pick to page
+
+1. **Open the board** and try things. Push the curtain, press the venom button, pull the speaker apart.
+2. **Tick what you like** and press **Copy brief**. You get something like this:
+
+   ```
+   Use ui-designer, ui-animator and ui-researcher where they fit.
+   I reviewed the motion board and want these:
+
+   Page effects
+   - Liquid distortion: Make the cover image behave like liquid under the
+     pointer, then settle flat within two seconds.
+
+   Tell me first which of these clash or should not share a page.
+   ```
+
+3. **Paste it to Claude** in your project. It warns you about clashes, then builds.
+
+## Is it for you?
+
+| You want to | Use |
+|---|---|
+| Choose a look and motion by seeing it, then build it | UI Studio |
+| Go from "who is this for?" to a finished page in one place | UI Studio |
+| Use several design skills without them fighting | UI Studio |
+| Write advanced GSAP timelines | [GSAP's official skills](https://github.com/greensock/gsap-skills) |
+| Build a 3D game world with terrain, water and vehicles | [wolffe/three.js-skills](https://github.com/wolffe/three.js-skills) |
+| Only critique and polish a page you already have | [Impeccable](https://github.com/pbakaus/impeccable), also included here |
 
 ## Install
 
@@ -52,8 +104,6 @@ Who should I interview before building this, and what should I ask?
 4. **Build still.** Hierarchy, grid, type, colour and pictures before any movement.
 5. **Move.** Small things well, plus one signature effect. Two compete.
 6. **Check.** Accessibility first, then four screen widths, keyboard, reduced motion and slow connections.
-
-Several tools could answer "make this look better", and they disagree. UI Studio picks one lead for each job and keeps the rest quiet.
 
 ## What's inside
 
@@ -107,8 +157,6 @@ Pick a type, click a name to preview it, tick what you like, press **Copy brief*
 | UX dictionary, design tips, UX techniques | 10 terms, 10 tips and 43 techniques | `/dictionary.html`, `/tips.html`, `/methods.html` |
 
 If port 4173 is busy, the next free one is used and shown when it starts.
-
-![Six of the 3D techniques: cloth, procedural forest, emissive bloom, reflections, particles and a crowd](docs/techniques.jpg)
 
 ## Change the look of an existing app
 
@@ -174,6 +222,10 @@ Downloaded tools stay in `~/.ui-studio`. Delete that folder to remove them too.
 | A server shows as failed in `/mcp` | Check `node -v`. For 21st and Figma, sign in there |
 | A lab preview stays empty | Check the connection, and that the browser has graphics acceleration on |
 | Visualize will not start | It needs Node.js 24 |
+
+## Help it grow
+
+If UI Studio helps you, star the repo so others can find it. Built something with it, or found a bug? [Open an issue](https://github.com/MitanshGor/ui-studio/issues) with a link or a screenshot.
 
 ## Licence
 
