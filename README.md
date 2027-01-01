@@ -2,7 +2,9 @@
 
 One Claude plugin for websites and apps that look and feel expensive. It covers research, design, motion, 3D, components and testing, with 125 live examples to choose from.
 
-![The labs board with the Foundations hero open](docs/board.jpg)
+**[Try every feature in your browser](https://claude.ai/artifact/3TFUup1AefZJ7A5S4hGrJA)**. No install needed.
+
+[![The labs board with the Foundations hero open](docs/board.jpg)](https://claude.ai/artifact/3TFUup1AefZJ7A5S4hGrJA)
 
 [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Change an existing app](#change-the-look-of-an-existing-app) · [Setup](#setup) · [Problems](#if-something-goes-wrong) · [Licence](#licence)
 
@@ -75,7 +77,18 @@ Tools by others run only when called, for example `/ui-studio:hallmark`. The ful
 
 ## Labs
 
-Run `/ui-studio:labs`, or from this folder:
+**[Open the Motion board online](https://claude.ai/artifact/3TFUup1AefZJ7A5S4hGrJA)** to test the features before you install. Use the **Type** menu at the top left to switch between them:
+
+| Type | What to check |
+|---|---|
+| Page effects | The Foundations hero, then 10 website effects |
+| 3D techniques | 16 live 3D scenes |
+| Small interactions | 13 things to press, drag and undo |
+| Animation styles | One character in 10 styles |
+| Render passes | The 10 stages of a 3D image |
+| UX dictionary, Design tips, UX techniques | The reference guides, with examples |
+
+The same labs come with the plugin. Run `/ui-studio:labs`, or from this folder:
 
 ```
 node labs/serve.mjs
