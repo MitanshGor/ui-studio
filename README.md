@@ -1,4 +1,6 @@
-# UI Studio
+# UI Studio Plugin
+
+**by [Mitansh Gor](https://github.com/MitanshGor)**
 
 **See it. Pick it. Build it.**
 

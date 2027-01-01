@@ -1,14 +1,14 @@
 {
   "name": "ui-studio",
-  "description": "UI Studio: one plugin for premium web UI.",
+  "description": "UI Studio Plugin by Mitansh Gor.",
   "owner": {
-    "name": "Mitansh"
+    "name": "Mitansh Gor"
   },
   "plugins": [
     {
       "name": "ui-studio",
       "source": "./",
-      "description": "Research, design, motion, 3D, components, MCP servers and live labs in one plugin.",
+      "description": "UI Studio Plugin by Mitansh Gor: research, design, motion, 3D, components, MCP servers and live labs in one plugin.",
       "category": "design"
     }
   ]
