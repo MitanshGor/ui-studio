@@ -65,4 +65,6 @@ From a folder on your computer, use its path in place of `MitanshGor/ui-studio`.
 
 If you installed these skills separately before, remove those copies so they do not start by themselves.
 
-Credits and licences are in `NOTICE.md`.
+## Licence
+
+UI Studio's own skills, labs, agents and scripts are MIT licensed. The bundled tools belong to their makers and keep their own licences. `NOTICE.md` lists which is which. Keep it and the `licenses` folder in any copy you share.

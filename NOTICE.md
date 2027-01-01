@@ -1,6 +1,11 @@
 # Notices
 
-UI Studio's own skills, labs and scripts were made for its owner. The parts below belong to others and keep their own licences, which are in `licenses/`.
+UI Studio's own parts use the MIT licence in `LICENSE`:
+
+- Skills: `start`, `labs`, `setup`, `ui-designer`, `ui-animator`, `ui-library`, `ui-mcp-guide`, `ui-researcher`, and the three short download guides `design-taste-frontend`, `scrolltide-ai-studio` and `visualize` (the tools they download keep their own licences)
+- Everything in `agents/`, `labs/` and `scripts/`
+
+The MIT licence in `LICENSE` does not cover the parts below. They belong to others and keep their own licences, which are in `licenses/`.
 
 ## Included
 
