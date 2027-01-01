@@ -127,6 +127,27 @@ Every term this plugin knows. **Also written** includes common misspellings. **L
 | Hick's law | hicks law | `ui-designer` | `SKILL.md` | `Hick's law` | `tip-hick` |
 | Doherty threshold | doherty thrashold | `ui-designer` | `SKILL.md` | `Doherty threshold` | `tip-doherty` |
 
+## Product UI
+
+| Term | Also written | Skill | File | Look for |
+|---|---|---|---|---|
+| Forms | validation, error summary | `ui-designer` | `product-ui.md` | `## Forms` |
+| Dialogs and toasts | modal, popup, notification | `ui-designer` | `product-ui.md` | `## Dialogs and messages` |
+| Navigation | tab bar, sidebar, breadcrumbs | `ui-designer` | `product-ui.md` | `## Navigation` |
+| Long text | truncation, overflow, text wrap | `ui-designer` | `product-ui.md` | `## Text that survives` |
+| Chips and badges | tags, pills, counters | `ui-designer` | `product-ui.md` | `## Chips and badges` |
+| Tables | data grid, sorting | `ui-designer` | `product-ui.md` | `## Tables` |
+| Charts | graph, data visualisation | `ui-designer` | `product-ui.md` | `## Charts` |
+| Maps | choropleth, markers | `ui-designer` | `product-ui.md` | `## Maps` |
+| Right-to-left | rtl, arabic, hebrew | `ui-designer` | `product-ui.md` | `## Right-to-left` |
+| Dark mode | night theme | `ui-designer` | `product-ui.md` | `## Dark mode` |
+| Phone apps | ios, android, safe area | `ui-designer` | `product-ui.md` | `## Phone apps` |
+| Accessibility | a11y, wcag | `ui-designer` | `product-ui.md` | `## Accessibility that gets missed` |
+| Design dials | variance, motion, density | `ui-designer` | `starting-points.md` | `## Three dials` |
+| Industry starting points | product type, industry style | `ui-designer` | `starting-points.md` | `# Starting points` |
+| Design tokens | dtcg, css variables | `ui-designer` | `assets/tokens.json`, `scripts/tokens.mjs` | |
+| Retheme an app | reskin, new theme | `ui-designer` | `SKILL.md` | `### Changing the look` |
+
 ## UX techniques
 
 | Term | Also written | Skill | File | Look for | Lab |

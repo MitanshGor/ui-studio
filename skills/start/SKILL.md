@@ -11,6 +11,8 @@ Route the request, then do the work. Do not stop at describing options unless as
 |---|---|
 | To know what to build, for whom, or whether it works | `ui-researcher` |
 | A page, screen, hero, or a better-looking version of one | `ui-designer` |
+| A form, menu, table, chart, map, dark mode, right-to-left layout or phone screen | `ui-designer`, with its `references/product-ui.md` |
+| A new look for an existing app | `ui-designer`, section 6 |
 | Movement, page effects, animation styles, 3D, render passes | `ui-animator` |
 | A component, package or tool | `ui-library` |
 | A server connected or fixed | `ui-mcp-guide` |

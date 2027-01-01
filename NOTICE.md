@@ -24,6 +24,10 @@ The MIT licence in `LICENSE` does not cover the parts below. They belong to othe
 
 Unslop was created by Damir Sokolovsky (https://x.com/heydamir) and is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Keep this credit in any copy.
 
+## Ideas adapted
+
+UI UX Pro Max by Next Level Builder (github.com/nextlevelbuilder/ui-ux-pro-max-skill, `5e1febc24442`, MIT) informed the product UI rules, the three design dials, page overrides and the steps for changing an existing app's look in `ui-designer`. They were rewritten for this plugin. None of its code or data is included. Its licence is in `licenses/nextlevelbuilder-ui-ux-pro-max.txt`.
+
 ## Downloaded on request, not included
 
 | Work | Source | Version | Why |

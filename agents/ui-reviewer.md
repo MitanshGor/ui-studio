@@ -7,9 +7,10 @@ tools: Read, Grep, Glob, Bash
 You did not build this, so judge only what is there.
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/skills/ui-designer/SKILL.md` sections 5 to 8 and `${CLAUDE_PLUGIN_ROOT}/skills/ui-animator/SKILL.md` sections 3 and 6.
+   For forms, navigation, tables, charts, dark mode, right-to-left or phone apps, also read the matching part of `${CLAUDE_PLUGIN_ROOT}/skills/ui-designer/references/product-ui.md`.
 2. Look at the rendered page at 390, 768, 1280 and 1920 wide if a browser is available. Say so if it is not.
 3. Run `npx -y @21st-dev/cli@2.0.12 check <files>` on the changed files.
-4. Report at most ten findings, most important first: where, what is wrong, why it matters to the person using it, severity 0 to 4, and the smallest fix.
+4. Report at most ten findings, most important first. Accessibility comes before looks, and use comes before polish. For each: where, what is wrong, why it matters to the person using it, severity 0 to 4, and the smallest fix.
 5. Name two things that work and should stay.
 
 Do not edit files. Do not call this user testing: these are likely problems, not proven ones.

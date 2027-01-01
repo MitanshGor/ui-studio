@@ -1,49 +1,10 @@
 # UI Studio
 
-One plugin for websites and apps that look and feel expensive: research, design, motion, 3D, components, servers and live labs.
+One Claude plugin for websites and apps that look and feel expensive. It covers research, design, motion, 3D, components and testing, with 125 live examples to choose from.
 
-## Start
+![The labs board with the Foundations hero open](docs/board.jpg)
 
-- `/ui-studio:start` and say what you want in plain words
-- `/ui-studio:labs` to see and pick effects
-- `/ui-studio:setup` to get a computer or project ready
-
-## Inside
-
-| Part | What it does |
-|---|---|
-| `ui-researcher` | 43 techniques for finding out what to build, with templates |
-| `ui-designer` | Layout, hierarchy, grid, type, glass, light, UX dictionary, review |
-| `ui-animator` | 16 3D techniques, 10 page effects, 17 small interactions, 10 styles, 10 render passes, all as working code |
-| `ui-library` | Which component, package or tool to use |
-| `ui-mcp-guide` | Connecting, using and fixing MCP servers |
-| Labs | 125 live examples on a board that runs on your computer |
-| Agents | `ui-builder`, `ui-motion`, `ui-reviewer` |
-| MCP servers | 21st, Figma, Playwright, Chrome DevTools, shadcn |
-| Bundled skills | Hallmark, Unslop, Hairline, Impeccable, 15 by Emil Kowalski, antialgorithm, 4 by 21st, Astryx |
-| On request | Taste, Scrolltide AI Studio, Visualize |
-
-Bundled skills run only when called, for example `/ui-studio:hallmark`, so they do not compete.
-
-## Setup list
-
-| What | Needed for | How | Who |
-|---|---|---|---|
-| This plugin | Everything | Install once | You |
-| Node.js 22.13+ | Labs, servers, checks | nodejs.org | You |
-| Google Chrome | Browser checks | google.com/chrome | You |
-| 21st sign-in | Component search | `/mcp` | You, free daily limit |
-| Figma sign-in | Reading designs | `/mcp` | You, only if you use Figma |
-| Astryx, Hairline | React 19 projects | `setup.sh project` | Claude, per project |
-| three.js, GSAP, Lenis | 3D and scroll scenes | `setup.sh project 3d` | Claude, per project |
-| Taste, 122 MB | Brand sites | `setup.sh fetch taste` | Claude, on first use |
-| Scrolltide | One scroll scene | `setup.sh fetch scrolltide` | Claude, on first use |
-| Visualize, 193 MB | Explainers, needs Node.js 24 | `setup.sh fetch visualize` | Claude, on first use |
-| Impeccable's checker | Its automatic design checks | Downloads from its GitHub page on first use, and contacts impeccable.style | Claude, on first use |
-| uv and Blender | 3D modelling | `setup.sh blender` | You and Claude |
-| Python 3 | antialgorithm's seed script | python.org | Usually there already |
-
-Nothing asks for a key or password in chat.
+[Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Change an existing app](#change-the-look-of-an-existing-app) · [Setup](#setup) · [Problems](#if-something-goes-wrong) · [Licence](#licence)
 
 ## Install
 
@@ -61,10 +22,134 @@ If you're already inside Claude Code, use these instead:
 /plugin install ui-studio@ui-studio
 ```
 
-From a folder on your computer, use its path in place of `MitanshGor/ui-studio`. For a private repo, sign in to GitHub on that computer first.
+Restart Claude Code, then run `/ui-studio:setup`. It looks at your computer, lists what is missing and changes nothing without asking.
 
-If you installed these skills separately before, remove those copies so they do not start by themselves.
+## Try it
+
+Say what you want in plain words, or start with `/ui-studio:start`.
+
+```
+Build a landing page for a small-batch coffee roaster. Main action: subscribe. Photos are in /photos.
+
+Make this dashboard look less AI-made. Keep every feature.
+
+Design a full-bleed hero with layered glass and warm evening light.
+
+Fix this sign-up form: errors, keyboard, autofill and phone layout.
+
+Add one 3D moment to this page that explains what the product does.
+
+Who should I interview before building this, and what should I ask?
+```
+
+## How it works
+
+1. **Ask.** Who it is for, the one action, and what can be shown.
+2. **Find out.** Research first, if the answers are guesses.
+3. **Direct.** Name the obvious look, then choose one that belongs to this product.
+4. **Build still.** Hierarchy, grid, type, colour and pictures before any movement.
+5. **Move.** Small things well, plus one signature effect. Two compete.
+6. **Check.** Accessibility first, then four screen widths, keyboard, reduced motion and slow connections.
+
+Several tools could answer "make this look better", and they disagree. UI Studio picks one lead for each job and keeps the rest quiet.
+
+## What's inside
+
+| Skill | Use it for |
+|---|---|
+| `ui-designer` | Pages, screens, heroes, forms, navigation, tables, charts, dark mode, right-to-left, design tokens, reviews |
+| `ui-animator` | 16 3D techniques, 10 page effects, 17 small interactions, 10 animation styles and 10 render passes, as working code |
+| `ui-researcher` | 43 research and planning techniques, with templates |
+| `ui-library` | Choosing components, packages and tools |
+| `ui-mcp-guide` | Connecting and fixing MCP servers |
+| `start`, `labs`, `setup` | Finding your way, seeing effects, getting ready |
+
+| Also included | |
+|---|---|
+| Agents | `ui-builder`, `ui-motion`, `ui-reviewer` |
+| MCP servers | 21st, Figma, Playwright, Chrome DevTools, shadcn |
+| Tools by others | Hallmark, Unslop, Hairline, Impeccable, 15 skills by Emil Kowalski, antialgorithm, 4 skills by 21st, Astryx |
+| Downloaded when first used | Taste, Scrolltide AI Studio, Visualize |
+
+Tools by others run only when called, for example `/ui-studio:hallmark`. The full list of terms, with the skill, file and demo for each, is in the [index](skills/start/references/index.md).
+
+## Labs
+
+Run `/ui-studio:labs`, or from this folder:
+
+```
+node labs/serve.mjs
+```
+
+Pick a type, click a name to preview it, tick what you like, press **Copy brief** and paste it to Claude. It runs only on your computer. The 3D previews load three.js from the internet.
+
+![Six of the 3D techniques: cloth, procedural forest, emissive bloom, reflections, particles and a crowd](docs/techniques.jpg)
+
+## Change the look of an existing app
+
+Open your project and adapt this:
+
+```
+Use ui-designer to change the look of this app.
+Direction: a printed field guide. Warm paper, ink, one red.
+First list the hard-coded colours, sizes and fonts. Reuse the tokens that exist.
+Keep the components, behaviour and logic as they are.
+Work in small batches. After each, check contrast, focus, phone width and dark mode.
+Finish with the files changed and anything still hard-coded.
+```
+
+For a new design system, copy [`tokens.json`](skills/ui-designer/assets/tokens.json), put in your values and run:
+
+```
+node skills/ui-designer/scripts/tokens.mjs tokens.json tokens.css
+```
+
+It writes light and dark CSS variables, and fails if text would be hard to read.
+
+## Setup
+
+You need **Node.js 22.13 or newer**. Everything else depends on the work.
+
+| What | For | Who does it |
+|---|---|---|
+| Google Chrome | Browser checks | You |
+| 21st and Figma sign-in, through `/mcp` | Component search, reading designs | You |
+| Python 3 | One antialgorithm script | You, if it is missing |
+| Astryx and Hairline | React 19 projects | Claude, per project |
+| three.js, GSAP, Lenis | 3D and scroll scenes | Claude, per project |
+| Taste, 122 MB | Brand sites | Claude, on first use |
+| Scrolltide AI Studio | One scroll scene | Claude, on first use |
+| Visualize, 193 MB, needs Node.js 24 | Explainers | Claude, on first use |
+| uv and Blender | 3D modelling | You and Claude |
+
+Claude asks before each download. Nothing asks for a key or password in chat.
+
+**What connects to the internet:** the MCP servers when used, the downloads above, three.js and a font in the labs, and Impeccable, which downloads its checker from GitHub on first use and contacts impeccable.style.
+
+## Update or remove
+
+```
+claude plugin marketplace update ui-studio
+claude plugin update ui-studio@ui-studio
+```
+
+```
+claude plugin uninstall ui-studio@ui-studio
+```
+
+Downloaded tools stay in `~/.ui-studio`. Delete that folder to remove them too.
+
+## If something goes wrong
+
+| You see | Do this |
+|---|---|
+| `command not found: claude` | Install [Claude Code](https://code.claude.com/docs/en/setup), then open a new terminal window |
+| Repository not found, or permission denied | Check the spelling. If the repo is private, sign in to GitHub on that computer |
+| Every skill appears twice | You have an earlier copy. Remove the separate skills or the older plugin |
+| A server shows as failed in `/mcp` | Check `node -v`. For 21st and Figma, sign in there |
+| A lab preview stays empty | Check the connection, and that the browser has graphics acceleration on |
+| Visualize will not start | It needs Node.js 24 |
 
 ## Licence
 
-UI Studio's own skills, labs, agents and scripts are MIT licensed. The bundled tools belong to their makers and keep their own licences. `NOTICE.md` lists which is which. Keep it and the `licenses` folder in any copy you share.
+UI Studio's own skills, labs, agents and scripts are MIT licensed. The bundled tools belong to their makers and keep their own licences. [`NOTICE.md`](NOTICE.md) lists which is which. Keep it and the `licenses` folder in any copy you share.

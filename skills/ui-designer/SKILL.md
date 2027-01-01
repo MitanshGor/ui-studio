@@ -1,6 +1,6 @@
 ---
 name: ui-designer
-description: Design or redesign websites, landing pages, dashboards and app screens so they look premium and specific, not AI-generated. Use for visual hierarchy, 8-point grid, type scale, full-bleed heroes, layered glass, ambient light, polish or UI review.
+description: Design or redesign websites, landing pages, dashboards and app screens so they look premium and specific, not AI-generated. Use for hierarchy, grid, type scale, heroes, glass, light, forms, navigation, tables, charts, dark mode, retheming, polish or UI review.
 ---
 
 # UI designer
@@ -33,7 +33,7 @@ Order of authority when rules clash: the person's words, then the project's `DES
 
 ## 2. Look before designing
 
-1. Read the code: framework, tokens, fonts, existing components, `DESIGN.md`. Run the app and take a screenshot if possible.
+1. Read the code: framework, tokens, fonts, existing components, `DESIGN.md`. Detect the framework from the project's files. If there is none to detect and it matters, ask; never assume one. Run the app and take a screenshot if possible.
 2. Collect real material: product shots, real numbers, actual copy, logos they may use.
 3. Find two or three references with 21st `find`. Note what each does well. Borrow structure, not its identity.
 4. Ask one short round of questions only if the answer changes the design: who it is for, the one action, what can be shown, any brand rules. Otherwise state the assumption and go.
@@ -42,7 +42,9 @@ Never invent metrics, customers, testimonials or awards. Mark missing facts as g
 
 ## 3. Set a direction in five lines
 
-Fill in `assets/DESIGN.md` and save it in the project root so later pages match.
+Fill in `assets/DESIGN.md` and save it in the project root so later pages match. If one exists, read it first and never overwrite it without a yes. A page that must differ gets its own short file, `design/<page>.md`, listing only the differences; it wins over `DESIGN.md` for that page.
+
+`references/starting-points.md` lists what each kind of product has to show first, the cliche to avoid, and three dials to set: variety, motion and density.
 
 - **Product:** what it does, for whom.
 - **Character:** two or three concrete words. Not clean, modern, sleek, minimal or premium.
@@ -61,10 +63,10 @@ For a new page or a large redesign, show the direction and wait for a yes unless
 1. **Structure.** First screen: headline, one sentence, one main action, the moment. All visible at 1280 x 800. Vary section shapes; do not stack the same three-card row.
 2. **Spacing.** 8-point grid (section 5). Space inside a group is smaller than space between groups. Same kind of thing, same size.
 3. **Type.** Two families at most, chosen for the world, on the type scale (section 5). Body text up to 65 characters a line. `text-wrap: balance` on headings, tabular numbers where figures change or align.
-4. **Colour.** One tinted neutral ramp, three text roles, one accent used rarely. Every colour and font goes through a token.
+4. **Colour.** One tinted neutral ramp, three text roles, one accent used rarely. Every colour and font goes through a token. For a new system, copy `assets/tokens.json`, then run `node "${CLAUDE_PLUGIN_ROOT}/skills/ui-designer/scripts/tokens.mjs" tokens.json tokens.css`. It writes light and dark CSS variables and fails on poor contrast.
 5. **Depth.** Hairline borders and surface steps before shadows. One light direction across the page.
 6. **Imagery.** Real product first, then a purpose-made visual. Skip filler stock and blobs.
-7. **States.** Hover, focus, pressed, disabled, loading, empty, error, success, long text.
+7. **States.** Hover, focus, pressed, disabled, loading, empty, error, success, long text. For forms, dialogs, navigation, tables, charts, maps, dark mode, right-to-left and phone apps, read the matching part of `references/product-ui.md`.
 8. **Motion last.** Hand over to `ui-animator` with one sentence on what the motion must explain.
 
 ## 5. Foundations
@@ -115,6 +117,14 @@ Ten ideas to apply on every page. Code and checks are in `references/dictionary.
 | 1 to 10 s | Skeleton or progress, in reserved space |
 | Over 10 s | Real progress, a way to cancel, and permission to leave |
 
+### Changing the look of an existing app
+
+1. **Audit.** List hard-coded colours, sizes, fonts and shadows, including utilities such as `bg-blue-600`.
+2. **Map.** Match each to a purpose: background, surface, text, border, accent, error. Extend the tokens that exist; do not start a second system beside them.
+3. **Move.** Replace in small batches, one component at a time. Keep behaviour, routes and logic as they are.
+4. **Verify.** After each batch check contrast, hover, focus, disabled, every theme and narrow screens.
+5. **Report.** List changed files and any hard-coded values left.
+
 ## 7. Take these out
 
 - Purple-to-blue gradients, neon glows, gradient text, glass over flat colour
@@ -127,6 +137,8 @@ Ten ideas to apply on every page. Code and checks are in `references/dictionary.
 
 ## 8. Check before handing over
 
+Work in this order and fix the top first: accessibility, touch and keyboard, speed and layout shift, layout at every width, navigation and forms, type and colour, motion, charts. A beautiful page that cannot be used has failed.
+
 Look at the rendered page, not only the code. Screenshot at 390, 768, 1280 and 1920 wide, in light and dark if both exist.
 
 - Squint test: is the most important thing the most visible?
@@ -134,6 +146,8 @@ Look at the rendered page, not only the code. Screenshot at 390, 768, 1280 and 1
 - Text contrast at least 4.5:1, large text and controls at least 3:1
 - Keyboard works, focus is visible, touch targets are at least 44 px
 - Each screen: one focus, few choices, and an answer within 400 ms on a slow connection
+- Long names, a long link, 200% zoom and an empty state do not break anything
+- Sticky bars never cover the focused control
 - Page makes sense with motion off
 - Hallmark pages: `node "${CLAUDE_PLUGIN_ROOT}/skills/hallmark/scripts/sloplint.mjs" <file> --render`, fix each FAIL
 - Any UI code: `npx -y @21st-dev/cli check <files>` (runs offline)
@@ -146,4 +160,6 @@ Fix what you find, look once more, then stop. Report what changed, what is still
 - "Use ui-designer. Full-bleed hero for <product> with layered glass controls and ambient evening light. 8-point grid, clear hierarchy."
 - "Use ui-designer. New landing page for <product>. Audience: <who>. Main action: <what>. Material: <files>."
 - "Use ui-designer. This dashboard looks AI-made. Keep every feature and fix the design."
+- "Use ui-designer. Retheme this app to feel like a printed field guide. Keep every feature and component."
+- "Use ui-designer. Fix this form: errors, keyboard, autofill and phone layout."
 - "Use ui-designer. Review this page and list the ten changes with the most impact. Do not edit."

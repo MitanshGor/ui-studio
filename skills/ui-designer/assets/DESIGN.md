@@ -6,6 +6,9 @@
 - Moment (the one thing to remember):
 - Signature (one small detail):
 
+- Dials (1 to 10): variety  , motion  , density  
+- Pages that differ, and their files:
+
 ## Tokens
 | Role | Light | Dark |
 |---|---|---|
