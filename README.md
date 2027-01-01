@@ -83,6 +83,18 @@ node labs/serve.mjs
 
 Pick a type, click a name to preview it, tick what you like, press **Copy brief** and paste it to Claude. It runs only on your computer. The 3D previews load three.js from the internet.
 
+| Lab | What you can try | Address |
+|---|---|---|
+| **Motion board** | All 125 items in one place. Start here | `http://localhost:4173/` |
+| **Foundations hero** | Hierarchy, 8-point grid, type scale, layered glass and ambient light in one page | `/hero.html` |
+| **3D technique lab** | 16 techniques, from PBR and shadows to cloth and crowds | `/techniques.html` |
+| **Website effects lab** | 10 page effects, such as liquid distortion and the spiral gallery | `/effects.html` |
+| Small interactions | 13, from button press to animated undo | `/interface.html` |
+| Render passes | Rig, clay, normal, depth and more, also on your own GLB model | `/passes.html` |
+| UX dictionary, design tips, UX techniques | 10 terms, 10 tips and 43 techniques | `/dictionary.html`, `/tips.html`, `/methods.html` |
+
+If port 4173 is busy, the next free one is used and shown when it starts.
+
 ![Six of the 3D techniques: cloth, procedural forest, emissive bloom, reflections, particles and a crowd](docs/techniques.jpg)
 
 ## Change the look of an existing app
