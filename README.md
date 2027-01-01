@@ -17,6 +17,21 @@ Describing an animation in words is hard. UI Studio gives Claude a board of 125 
 
 [Why UI Studio](#why-ui-studio) · [Benefits](#benefits) · [From pick to page](#from-pick-to-page) · [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Setup](#setup) · [What's next](#whats-next) · [Licence](#licence)
 
+
+## Example output
+
+Want to see what a finished build looks like when UI Studio handles layout, motion, UX, and 3D together?
+
+[Open the live example artifact →](https://claude.ai/artifact/CJsXRvHevzirpQGe1iyB8E)
+
+This single output brings together:
+- **UI & UX structure** — clear hierarchy, spacing, and responsive layout
+- **Motion & animations** — smooth transitions and small interactions built with reduced-motion support
+- **3D render techniques & effects** — working shaders/scenes and visual effects rather than static mockups
+- **User science** — flows and decisions grounded in research principles
+
+*Built straight from a UI Studio brief—no manual patching required.*
+
 ## Why UI Studio
 
 **You choose by looking.** "Make it feel premium" means something different to everyone. A live example does not. Compare up to four effects side by side before any code is written.
@@ -32,6 +47,9 @@ Describing an animation in words is hard. UI Studio gives Claude a board of 125 
 **It is built for real visitors.** Page effects and small interactions follow reduced-motion settings and can be used by keyboard. 3D scenes fall back to WebGL in browsers without WebGPU.
 
 ![Six of the 3D techniques: cloth, procedural forest, emissive bloom, reflections, particles and a crowd](docs/techniques.jpg)
+
+
+
 
 ## Benefits
 
