@@ -15,12 +15,12 @@ The MIT licence in `LICENSE` does not cover the parts below. They belong to othe
 | Unslop, by Damir Sokolovsky (@heydamir) | github.com/heydamir/unslop | `86c7e48a902b` | CC BY 4.0 | `unslop` |
 | Hairline | github.com/lucasmarkes/hairline | `034f4bf9902c` | MIT | `hairline-create`, `hairline-adopt` |
 | Impeccable | github.com/pbakaus/impeccable | `b6ac55db8e4d` | Apache 2.0 | `impeccable` |
-| Emil Kowalski's skills | github.com/emilkowalski/skills | `68bb9f8d35d9` | MIT | 15 skills, from `animation-vocabulary` to `ui-research` |
+| Emil Kowalski's skills | github.com/emilkowalski/skills | `68bb9f8d35d9` | MIT | `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-me-a-prompt`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `pick-ui-library`, `prototype`, `ui-research` |
 | antialgorithm | github.com/mankidev/antialgorithm | `f01c0ae312d9` | MIT | `antialgorithm` |
 | 21st | github.com/21st-dev/magic-mcp | `94ae77ce43bb` | ISC | `21st`, `21st-design-sync`, `21st-registry`, `21st-video` |
 | Astryx | github.com/facebook/astryx | `d83c59ee1feb` | MIT | `astryx` |
 
-**Changes made:** every included skill was set to run only when called. In Impeccable, folder paths were updated for this plugin. In antialgorithm, pictures and translations were left out. Nothing else was changed.
+**Changes made:** every included skill was set to run only when called. In Impeccable, folder paths were updated for this plugin and a short note about them was added. In antialgorithm, pictures and translations were left out. Nothing else was changed.
 
 Unslop was created by Damir Sokolovsky (https://x.com/heydamir) and is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Keep this credit in any copy.
 
