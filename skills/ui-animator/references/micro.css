@@ -1,0 +1,29 @@
+/* Styles for micro.js. Set --mi-accent, --mi-ink, --mi-bg, --mi-line to match the project. */
+:root { --out: cubic-bezier(.23, 1, .32, 1); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 1. Press: fast down, slightly slower back. The raised kind sinks onto its own edge */
+.press { transition: transform 160ms var(--out), background-color 160ms; } .press:active { transform: scale(.97); transition-duration: 80ms; }
+.press-deep { position: relative; isolation: isolate; transition: transform 180ms var(--out); transform: translateY(-4px); } .press-deep::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in oklab, var(--mi-accent) 62%, #000); transform: translateY(4px); transition: transform 180ms var(--out); } .press-deep::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--mi-accent); }
+.press-deep:active { transform: none; transition-duration: 60ms; } .press-deep:active::before { transform: none; transition-duration: 60ms; }
+/* 2. Tabs */
+.tabs { position: relative; } .tabs-row { position: relative; display: flex; gap: 4px; } .tabs-row button { flex: 1; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font: inherit; color: var(--mi-ink); cursor: pointer; white-space: nowrap; }
+.tabs-on { position: absolute; left: 0; top: 0; width: 100%; background: var(--mi-ink); pointer-events: none; } .tabs-on button { color: var(--mi-bg); }
+/* 3. Counting */
+.count { display: inline-flex; line-height: 1.15; font-variant-numeric: tabular-nums; overflow: hidden; } .count i { font-style: normal; position: absolute; inset: 0; text-align: center; } .count-d { position: relative; } .count-d > span { display: block; } .count-d > span::before { content: "0"; visibility: hidden; }
+/* 4. Expanding card */
+.grow { border: 0; padding: 0; margin: auto; overflow: hidden; } .grow::backdrop { background: rgb(18 22 21 / .6); opacity: 1; } .grow [data-late] { opacity: calc((var(--k, 1) - .5) * 2); }
+/* 6. Spotlight */
+.spot > * { position: relative; isolation: isolate; overflow: hidden; } .spot > *::before, .spot > *::after { content: ""; position: absolute; border-radius: inherit; opacity: 0; transition: opacity 240ms; pointer-events: none; }
+.spot > *::before { inset: 0; z-index: -2; background: radial-gradient(220px at var(--mx, 50%) var(--my, 50%), var(--mi-accent), transparent 70%); } .spot > *::after { inset: 1px; z-index: -1; opacity: 1; background: radial-gradient(260px at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--mi-accent) var(--lit, 0%), var(--spot-bg, var(--mi-bg))), var(--spot-bg, var(--mi-bg)) 70%); }
+@media (hover: hover) { .spot:hover > *::before { opacity: 1; } .spot:hover { --lit: 12%; } }
+/* 7. Menu to close, drawn with three lines */
+.burger line { stroke: currentColor; stroke-width: 2; stroke-linecap: round; transform-box: view-box; transform-origin: 12px 12px; transition: transform 240ms var(--out), opacity 120ms; } [aria-pressed=true] .burger line:nth-child(1), [aria-expanded=true] .burger line:nth-child(1) { transform: translateY(5px) rotate(45deg); transform-origin: 12px 7px; } [aria-pressed=true] .burger line:nth-child(2), [aria-expanded=true] .burger line:nth-child(2) { opacity: 0; transform: scaleX(.4); } [aria-pressed=true] .burger line:nth-child(3), [aria-expanded=true] .burger line:nth-child(3) { transform: translateY(-5px) rotate(-45deg); transform-origin: 12px 17px; }
+.swap { display: inline-grid; } .swap > * { grid-area: 1/1; transition: transform 200ms var(--out), opacity 160ms, filter 160ms; } .swap > :last-child, [aria-pressed=true] .swap > :first-child { opacity: 0; transform: scale(.5); filter: blur(3px); } [aria-pressed=true] .swap > :last-child { opacity: 1; transform: none; filter: none; }
+/* 9. Steps */
+[data-track] { position: relative; overflow: hidden; } [data-track] > * { position: absolute; inset: 0; }
+/* 11. Drag and drop */
+[data-grip] { touch-action: none; cursor: grab; } [data-grip]:active { cursor: grabbing; } .lift { z-index: 3; position: relative; } .drop { z-index: 2; position: relative; } .lift > *, .drop > * { transition: box-shadow 200ms, scale 200ms var(--out); } .lift > * { box-shadow: 0 12px 28px rgb(0 0 0 / .2); scale: 1.02; }
+/* 14. Pulse */ .ring1 { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+/* 17. Reveal with a mask: the edge travels, the content stays still. Add .in to play */
+.wipe { clip-path: inset(0 100% 0 0); } .wipe.in { clip-path: inset(0 0 0 0); transition: clip-path 720ms cubic-bezier(.77, 0, .18, 1); } .wipe > img { transform: scale(1.08); } .wipe.in > img { transform: none; transition: transform 900ms var(--out); }
+@media (prefers-reduced-motion: reduce) { .wipe, .wipe.in { clip-path: none; transition: none; } .press, .press-deep, .press-deep::before, .burger line, .swap > *, .spot > *::before { transition: none; } .press:active, .lift > * { transform: none; scale: 1; } }

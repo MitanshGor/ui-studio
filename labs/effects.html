@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website effects lab</title>
+<meta name="claude:search" content="An interactive gallery of ten website effects: exploded product view, before and after hero, liquid distortion, black goo venom button, spiral gallery, particle portrait, image accordion, ASCII animation, 3D parallax and dither explosion. Pick one from the list to play with it, read where it belongs and what it costs, and copy a prompt for it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650&display=swap"><link rel="stylesheet" href="effects.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script>if(window.name==='embed')document.documentElement.classList.add('embed')</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121615);--ink:light-dark(#1d2321,#eceae4);--soft:light-dark(#59625e,#a5ada8);--line:light-dark(#dcdeda,#2c3331);--on:#c03f22;--f:Archivo,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;text-align:left}
+:focus-visible{outline:3px solid var(--on);outline-offset:-3px}
+main{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:minmax(380px,1fr) auto;min-height:100vh}
+.more{padding:16px 24px}.more a{color:inherit}
+aside{grid-row:1/3;border-right:1px solid var(--line);padding:24px 0}
+h1{font-size:32px;line-height:1.05;font-weight:650;letter-spacing:-.02em;margin:0 24px 16px}
+nav button{display:block;width:100%;padding:6px 24px;min-height:38px}nav button:hover{background:color-mix(in oklab,var(--ink) 6%,transparent)}
+nav button[aria-current=true]{background:var(--on);color:#fff;font-weight:500}
+.stage{position:relative;overflow:hidden;min-height:380px;background:var(--st,#e6e3da);color:var(--si,#1d2321)}#host{position:absolute;inset:0}#host>canvas.three{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.center{display:grid;place-items:center}
+.hero-text{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(24px,6vh,56px);max-width:420px;padding:20px 24px;background:rgb(18 22 21/.84);color:#fff;border-radius:8px;pointer-events:none}.hero-text b{display:block;font-size:clamp(24px,3vw,36px);line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+.tool{position:absolute;right:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:12px;background:#1d2321;color:#fff;padding:0 18px;border-radius:4px;min-height:48px;cursor:pointer}.tool:focus-within{outline:3px solid var(--on);outline-offset:3px}.tool input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}.tool input[type=range]{width:min(220px,40vw);accent-color:#ff7a4d;min-height:48px}
+.tag{position:absolute;left:0;top:0;translate:-50% -100%;font-size:14px;line-height:20px;padding:2px 8px;background:#1d2321;color:#fff;border-radius:4px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 200ms}
+#msg{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:24px;text-align:center;color:inherit}#msg:empty{display:none}
+#host .sp-name{color:inherit}
+section{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:28px;padding:24px 28px 28px}
+h2{font-size:16px;font-weight:650;margin:0 0 4px}p{margin:0;color:var(--soft)}
+#copy{color:var(--on);font-weight:500;padding:0;text-decoration:underline;text-underline-offset:4px}
+:root[data-theme=dark] #copy{color:#ff8a66}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #copy{color:#ff8a66}}
+@media(max-width:860px){.more{padding:8px 16px 14px}main{display:block;min-height:0}aside{border:0;padding:18px 0 0}h1{margin:0 16px 10px;font-size:28px}nav{display:flex;overflow-x:auto;padding:0 8px}nav button{width:auto;flex:none;padding:8px 14px;min-height:44px}.stage{height:58vh}section{grid-template-columns:minmax(0,1fr);padding:20px 16px 32px;gap:18px}}
+
+.embed aside,.embed main>section{display:none}.embed main{display:block;min-height:0}.embed .stage{height:100vh;min-height:0}
+</style></head><body><main>
+<aside><h1>Website effects lab</h1><nav aria-label="Effects"></nav><p class="more"><a href="techniques.html">3D technique lab</a></p></aside>
+<div class="stage"><div id="host"></div><p id="msg" role="status">Loading</p></div>
+<section><div><h2>Where it earns its place</h2><p id="use"></p></div><div><h2>What it costs</h2><p id="cost"></p></div><div><h2>Ask for it like this</h2><p id="ask"></p><button id="copy">Copy prompt</button></div></section>
+</main>
+<script type="module">
+import * as fx from './effects.js';
+const I=n=>`img/${n}.jpg`,h=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shots=[['procedural','Hillside','2,437 trees from one rule'],['after','Evening room','Warm and cool light on lacquer'],['volumetric','Slatted roof','Light cut into shafts'],['reflections','Wet ground','A mirror that ripples'],['cloth','Curtain','Folds that react'],['bloom','Lamp','Only the light glows'],['textures','Surfaces','Brick, brass and wool'],['beams','Stage','Three drifting beams'],['shadows','Colonnade','One moving sun']].map(([s,title,text])=>({src:I(s),title,text}));
+const E={
+exploded:['Exploded view','Products with parts worth showing: hardware, shoes, watches.','A 3D model with separate, named parts. Ask the model maker for that.','Take my product model apart along one axis as I scroll, label each part, and close it again at the end.','#d5d3cc',async el=>{const c=h('canvas',{className:'three'});c.setAttribute('role','img');c.ariaLabel='A speaker coming apart into seven labelled parts';el.append(c);const m=await import('./lab.js'),lab=await m.createLab(c,{reduced});window.lab=lab;await lab.show('exploded');const r=h('input',{type:'range',min:0,max:100,value:85,id:'apart'}),tags=lab.scene.labels().map(l=>h('span',{className:'tag',textContent:l.name}));el.append(...tags,h('label',{className:'tool'},'Take apart',r));let on=true;const put=()=>{if(!on)return;const w=el.clientWidth,t=el.clientHeight;lab.scene.labels().forEach((l,i)=>{tags[i].style.transform=`translate(${l.x*w}px,${l.y*t}px)`;tags[i].style.opacity=l.show&&w>700?1:0});requestAnimationFrame(put)};put();r.oninput=()=>{lab.scene.setAmount(r.value/100);if(lab.paused)lab.advance(1)};const mv=e=>{const b=el.getBoundingClientRect();m.pointer.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2)};el.addEventListener('pointermove',mv);return{destroy(){on=false;el.removeEventListener('pointermove',mv);m.pointer.set(0,0);lab.destroy()}}}],
+beforeafter:['Before and after hero','Renovation, retouching, redesign. The change is the pitch.','Two images with exactly the same framing.','Make the hero a before and after slider. Both photos share the same crop, and it works by drag, touch and arrow keys.','#1a1d1c',el=>{const f=fx.beforeAfter(el,{before:I('before'),after:I('after'),beforeAlt:'The speaker as a plain clay model',afterAlt:'The same speaker, lacquered, in an evening room',start:innerWidth>860?72:50,focus:'76% 50%'});el.append(h('div',{className:'hero-text'},h('b',{textContent:'From clay to finished room'}),'Drag the line to compare.'));return f}],
+liquid:['Liquid distortion','Art, fashion and music sites, on one image.','One WebGL canvas. Light.','Make the cover image behave like liquid under the pointer, then settle flat within two seconds.','#1a1d1c',el=>fx.liquid(el,{src:I('procedural'),alt:'A forested hillside with a path'})],
+venom:['Venom button','One playful main action: games, launches, nightlife.','Small canvas behind a normal button. Use it once per page.','Give the main button black liquid that clings to its edges, reaches for the pointer and splashes when pressed.','#d9d5ca',el=>{const b=h('button',{type:'button',textContent:'Let it in'});el.className='center';el.append(b);return fx.venomButton(b)}],
+spiral:['Spiral gallery','Portfolios and lookbooks with 8 to 20 pictures.','Light. CSS 3D, no library.','Arrange my projects in a slow 3D spiral I can drag, with previous and next buttons and arrow keys.','#171a1a',el=>{const f=fx.spiralGallery(el,{items:[...shots,...shots.slice(0,3)].slice(0,12)});return f},'#f1ede4'],
+portrait:['Particle portrait','Artists, speakers, an about page.','About 8,000 dots. Use a well-lit photo on a dark background.','Turn my portrait into particles that gather when it appears and part around the pointer.','#141817',async el=>{const f=await fx.particlePortrait(el,{src:I('portrait'),alt:'A sculpted head made of particles'});const i=h('input',{type:'file',accept:'image/*',id:'own',ariaLabel:'Try your own photo'});let u;i.onchange=()=>{if(i.files[0]){if(u)URL.revokeObjectURL(u);u=URL.createObjectURL(i.files[0]);f.setImage(u)}};el.append(h('label',{className:'tool'},'Try your own photo',i));return f},'#f1ede4'],
+accordion:['Image accordion','Four to six equal choices: rooms, services, places.','Very light. Only positions animate.','Show my five services as an image accordion that opens on hover, tap and keyboard focus, stacked on phones.','#1d2321',el=>fx.imageAccordion(el,{items:[shots[0],shots[3],shots[4],shots[6],shots[2]],open:1})],
+ascii:['ASCII animation','Developer tools, music, anything with a terminal in its world.','Light. A strip of frames or a short video.','Play my logo turn as ASCII characters, with the text near the pointer switching to ones and zeros.','#121615',el=>fx.asciiStrip(el,{src:I('strip'),frames:24,alt:'A sculpted head turning, drawn in text characters'}),'#f1ede4'],
+parallax:['3D parallax','Travel, outdoors, story openings.','Light. Needs artwork cut into 5 to 7 layers.','Build the hero from layered artwork with real depth, and tuck the headline behind the front hills.','#f3a26d',el=>fx.parallax(el,{title:'Higher ground'})],
+dither:['Dither explosion','A reveal between pictures, or a playful 404 page.','Medium. Up to 50,000 pixels while it moves, nothing at rest.','Show my images as 1-bit dithered pictures that burst apart when pressed and rebuild as the next one.','#e9e4d8',el=>fx.ditherExplosion(el,{images:[shots[6],{src:I('portrait')},shots[8],shots[1]]})]};
+const $=q=>document.querySelector(q),nav=$('nav'),msg=$('#msg');let live,turn=0;
+nav.innerHTML=Object.entries(E).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
+async function pick(k){const my=++turn,v=E[k];for(const b of nav.children){const on=b.dataset.k===k;b.setAttribute('aria-current',on);if(on&&innerWidth<=860)nav.scrollTo({left:b.offsetLeft-24})}
+ $('#use').textContent=v[1];$('#cost').textContent=v[2];$('#ask').textContent=v[3];$('#copy').textContent='Copy prompt';const s=$('.stage').style;s.setProperty('--st',v[4]);s.setProperty('--si',v[6]||'#1d2321');
+ live?.destroy();live=null;window.shown='';$('#host').remove();const el=h('div',{id:'host'});$('.stage').prepend(el);msg.textContent='Loading';
+ try{const f=await v[5](el);if(my!==turn){f.destroy();return}live=f;window.live=f;msg.textContent='';window.shown=k}catch(e){console.error(e);if(my===turn){el.replaceChildren();msg.textContent='This effect could not run in your browser. The notes and prompt below still apply.';window.shown='error '+e}}}
+const cur=()=>E[location.hash.slice(1)]?location.hash.slice(1):'exploded';
+nav.onclick=e=>{const k=e.target.dataset.k;if(k){history.replaceState(null,'','#'+k);pick(k)}};addEventListener('hashchange',()=>pick(cur()));
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#ask').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy it'}};
+pick(cur());
+</script></body></html>

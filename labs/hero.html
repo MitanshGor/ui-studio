@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundations hero</title>
+<meta name="claude:search" content="A sample full-screen product hero for a made-up speaker. It shows visual hierarchy, an 8-point grid, a type scale, layered glass panels and ambient lighting working together. A visitor switches the room light and the speaker finish, and can turn on an overlay that shows the grid.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap"><link rel="stylesheet" href="foundations.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script>if(window.name==='embed')document.documentElement.classList.add('embed')</script>
+<style>
+:root{--font-body:Archivo,system-ui,sans-serif;color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}body{margin:0;background:var(--bg);font:var(--t-body)}
+.content{display:grid;grid-template-rows:auto 1fr;padding-block:var(--s3) var(--s8)}
+header{display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}header b{font:600 20px/24px var(--font-body);padding:12px 0}header a,header button{color:var(--ink);font:var(--t-body);background:none;border:0;min-height:48px;padding:12px 0;cursor:pointer}
+header div{display:flex;gap:var(--s3)}
+.copy{align-self:center;max-width:600px;display:grid;gap:var(--s3);justify-items:start}
+.panels{position:absolute;right:max(var(--gutter),calc((100vw - var(--content))/2));bottom:var(--s8);width:320px}
+fieldset{border:0;margin:0}legend{float:left;width:100%;font:600 16px/24px var(--font-body);margin-bottom:var(--s2);padding:0}legend+*{clear:both}
+.far{padding-bottom:var(--s8)}.near{margin:-40px 0 0 -40px;width:304px}
+.row{display:flex;gap:var(--s1)}.row label{flex:1;position:relative;cursor:pointer}.row input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.row span{display:grid;place-items:center;min-height:48px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.18);font:500 14px/20px var(--font-body);transition:background-color 160ms}
+.row :checked+span{background:var(--ink);color:var(--bg)}.row :focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.fin i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(255 255 255/.35)}.fin span{grid-auto-flow:row;gap:4px;padding:8px 0}
+#grid{position:fixed;inset:0;z-index:9;pointer-events:none;background:repeating-linear-gradient(0deg,rgb(255 122 77/.34) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,rgb(255 122 77/.2) 0 1px,transparent 1px 8px)}#grid[hidden]{display:none}
+canvas.media{display:block}.stagebox{position:absolute;inset:0;z-index:-2}
+@media(max-width:800px){.stagebox{bottom:auto;height:56svh}.hero::after{background:linear-gradient(180deg,rgb(var(--glass)/.3),transparent 12svh,transparent 40svh,rgb(var(--glass)) 56svh)}.content{grid-template-rows:auto auto auto;padding-bottom:var(--s4);align-content:start}header{height:calc(52svh - var(--s3));align-items:start}.panels{position:static;width:auto;margin-top:var(--s5)}.near{margin:-40px 0 0 var(--s2);width:auto}header a{display:none}}
+.embed header a{display:none}
+</style></head><body>
+<main class="page"><section class="hero bleed">
+<div class="stagebox"><canvas class="media" role="img" aria-label="A lacquered bookshelf speaker in a softly lit room"></canvas></div>
+<div class="content"><header><b>Alder</b><div><a href="techniques.html">3D technique lab</a><button id="g" aria-pressed="false">Show 8-point grid</button></div></header>
+<div class="copy"><h1 class="h1">Hear the room, not the speaker</h1><p class="lead">A bookshelf speaker lacquered to suit where it lives. Sample product, made for this demo.</p><button class="action" id="go">Choose a finish</button></div>
+<div class="panels"><fieldset class="glass far"><legend>Room light</legend><div class="row" id="room"></div></fieldset><fieldset class="glass near fin"><legend>Finish</legend><div class="row" id="fin"></div></fieldset></div></div>
+</section></main><div id="grid" hidden></div>
+<script type="module">
+const $=q=>document.querySelector(q),F={Rust:'#c8492b',Moss:'#5d6b4e',Chalk:'#e4dfd2'};let lab;
+$('#room').innerHTML=['Evening','Daylight','Night'].map((n,i)=>`<label><input type="radio" name="room" id="room-${n}" value="${n.toLowerCase()}"${i?'':' checked'}><span>${n}</span></label>`).join('');
+$('#fin').innerHTML=Object.entries(F).map(([n,c],i)=>`<label><input type="radio" name="fin" id="fin-${n}" value="${c}"${i?'':' checked'}><span><i style="--c:${c}"></i>${n}</span></label>`).join('');
+const apply=()=>{const s=lab?.scene;if(!s?.setRoom)return;s.setRoom($('[name=room]:checked').value);s.setFinish($('[name=fin]:checked').value);if(lab.paused)lab.advance(2)};addEventListener('change',apply);
+$('#go').onclick=()=>{const e=$('[name=fin]:checked');e.scrollIntoView({block:'nearest'});e.focus({focusVisible:true})};
+$('#g').onclick=e=>{const h=$('#grid').hidden;$('#grid').hidden=!h;e.target.setAttribute('aria-pressed',h);e.target.textContent=h?'Hide 8-point grid':'Show 8-point grid'};
+try{const m=await import('./lab.js');lab=await m.createLab($('canvas'),{reduced:matchMedia('(prefers-reduced-motion: reduce)').matches});window.lab=lab;await lab.show('ambient');apply();$('.hero').addEventListener('pointermove',e=>m.pointer.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2));window.ready=1}catch(e){console.error(e);window.err=String(e)}
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "ui-studio",
+  "description": "UI Studio: one plugin for premium web UI.",
+  "owner": {
+    "name": "Mitansh"
+  },
+  "plugins": [
+    {
+      "name": "ui-studio",
+      "source": "./",
+      "description": "Research, design, motion, 3D, components, MCP servers and live labs in one plugin.",
+      "category": "design"
+    }
+  ]
+}

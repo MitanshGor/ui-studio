@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D technique lab</title>
+<meta name="claude:search" content="An interactive gallery of sixteen real-time 3D web techniques, including PBR materials and textures, instancing, shadows, planar reflections, motion capture, motion blur, particles, cloth, bloom, volumetric light, colour grading and crowds. Pick one from the list to see it run, read where it belongs on a website and what it costs, and copy a prompt for it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script>if(window.name==='embed')document.documentElement.classList.add('embed')</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121615);--ink:light-dark(#1d2321,#eceae4);--soft:light-dark(#59625e,#a5ada8);--line:light-dark(#dcdeda,#2c3331);--on:#c03f22;--f:Archivo,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;text-align:left}
+:focus-visible{outline:3px solid var(--on);outline-offset:-3px}
+main{display:grid;grid-template-columns:264px minmax(0,1fr);grid-template-rows:minmax(380px,1fr) auto;min-height:100vh}
+.more{padding:16px 24px}.more a{color:inherit}
+aside{grid-row:1/3;border-right:1px solid var(--line);padding:24px 0}
+h1{font-size:32px;line-height:1.05;font-weight:650;letter-spacing:-.02em;margin:0 24px 16px}
+nav button{display:block;width:100%;padding:6px 24px;min-height:38px}nav button:hover{background:color-mix(in oklab,var(--ink) 6%,transparent)}
+nav button[aria-current=true]{background:var(--on);color:#fff;font-weight:500}
+.stage{position:relative;background:#cac7be;overflow:hidden;min-height:380px}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#pause{position:absolute;right:16px;bottom:16px;background:#1d2321;color:#fff;padding:0 18px;border-radius:4px}
+#note{position:absolute;left:16px;bottom:16px;z-index:1;max-width:calc(100% - 140px);background:#1d2321;color:#fff;padding:10px 16px;border-radius:4px;font-size:14px;line-height:24px}#note:empty{display:none}
+#msg{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:24px;text-align:center;color:#1d2321}#msg:empty{display:none}
+section{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:28px;padding:24px 28px 28px}
+h2{font-size:16px;font-weight:650;margin:0 0 4px}p{margin:0;color:var(--soft)}
+#copy{color:var(--on);font-weight:500;padding:0;text-decoration:underline;text-underline-offset:4px}
+:root[data-theme=dark] #copy{color:#ff8a66}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #copy{color:#ff8a66}}
+@media(max-width:860px){.more{padding:8px 16px 14px}main{display:block;min-height:0}aside{border:0;padding:18px 0 0}h1{margin:0 16px 10px;font-size:28px}nav{display:flex;overflow-x:auto;padding:0 8px}nav button{width:auto;flex:none;padding:8px 14px;min-height:44px}.stage{height:58vh}section{grid-template-columns:minmax(0,1fr);padding:20px 16px 32px;gap:18px}}
+
+.embed aside,.embed main>section{display:none}.embed main{display:block;min-height:0}.embed .stage{height:100vh;min-height:0}
+</style></head><body><main>
+<aside><h1>3D technique lab</h1><nav aria-label="Techniques"></nav><p class="more"><a href="hero.html">See the design foundations hero</a><br><a href="effects.html">Website effects lab</a></p></aside>
+<div class="stage"><p id="note"></p><canvas role="img" aria-label="Live 3D scene"></canvas><p id="msg" role="status">Loading the 3D engine</p><button id="pause">Pause</button></div>
+<section><div><h2>Where it earns its place</h2><p id="use"></p></div><div><h2>What it costs</h2><p id="cost"></p></div><div><h2>Ask for it like this</h2><p id="ask"></p><button id="copy">Copy prompt</button></div></section>
+</main>
+<script type="module">
+const T={
+model:['3D model','A product hero. One object people can turn beats five screenshots.','Download size. Compress the file and aim for under 2 MB.','Add my product as a 3D model in the hero. Compress the GLB, light it like a studio shot, and show a still image until it loads.'],
+pbr:['PBR materials','Anything that should read as metal, lacquer, fabric or glass.','Little. Most of the look comes from the environment light.','Give the model physically based materials: brushed brass, lacquer with a clear coat, and wool with sheen. Use a soft studio environment.'],
+textures:['PBR textures','Brick, fabric, hammered metal: surfaces people want to touch.','Memory. Four maps per material, so share them.','Give the surfaces real texture: woven fabric and hammered brass, with matching colour, normal and roughness maps.'],
+instancing:['Instancing','Fields of repeated things: tiles, pins, products, data points.','Very little. The whole field is drawn in one go.','Fill the section background with about 10,000 instanced bars that rise gently around the pointer.'],
+procedural:['Procedural instancing','Landscapes, cities and patterns that would take days by hand.','Little to draw. Placement is worked out once at the start.','Grow a forest from one rule and one seed, with a clear path leading to the headline.'],
+shadows:['Shadow mapping','Grounding an object, or showing time passing.','Draws the scene once more per light. Use one shadow light.','Use one shadow-casting sun that moves with scroll, with soft 2048 px shadows that do not shimmer.'],
+reflections:['Planar reflections','Wet floors, polished stone, product stages.','Draws the scene a second time. One reflective surface only.','Put the product on dark wet ground with a soft, slightly rippled reflection that fades toward the viewer.'],
+mocap:['Motion capture','Characters, fitness and dance products, webcam-driven play.','A rigged character, plus a pose model if you use a camera.','Drive the character from my webcam with pose landmarks. Ask before using the camera, and play a recorded clip if I say no.'],
+motionblur:['Motion blur','Fast spins, quick camera moves and scene changes.','One full-screen pass. Skip it on phones.','Add velocity-based motion blur to the fast product spin only. Keep text and slow movement sharp.'],
+particles:['Particle simulation','One reveal or a logo forming. Not a permanent background.','Runs on the graphics chip. Use 30,000 on phones, 80,000 on desktop.','Have particles gather into my logo as the section scrolls in, and part softly around the pointer.'],
+cloth:['Cloth simulation','Fashion, flags, curtain reveals.','Runs on the processor. Stay under about 1,500 points.','Hang a curtain over the hero that folds naturally and draws back to reveal the product.'],
+bloom:['Emissive bloom','Lamps, screens, status lights, one glowing logo.','One blur pass. Cheap when only the lights bloom.','Make only the light rings glow. White objects must stay clean, and the glow should light what is near it.'],
+beams:['Volumetric light beams','Stages, launches, events. The cheap way to get visible light.','Low, so it suits phones. Objects do not cut the beams.','Add three soft stage beams that drift slowly and meet on the product.'],
+volumetric:['Volumetric light shafts','A dark, cinematic opening with visible beams.','The heaviest one here. Use it in one scene only.','Light the hero with visible shafts falling through a slatted roof. Render the shafts at reduced cost on phones.'],
+grading:['Colour grading','Tying the whole page to one mood.','Almost nothing.','Grade the scene warm with lifted shadows. Keep the product colour true, and show me before and after.'],
+crowd:['Crowd simulation','Communities, events, cities, showing scale.','Moderate. About 1,200 people on desktop, 600 on phones.','Show 1,200 tiny people walking around the headline without bumping into each other or the text.']};
+const $=q=>document.querySelector(q),nav=$('nav'),msg=$('#msg'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let lab,ptr;
+nav.innerHTML=Object.entries(T).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
+async function pick(k){const v=T[k];for(const b of nav.children){const on=b.dataset.k===k;b.setAttribute('aria-current',on);if(on&&innerWidth<=860)nav.scrollTo({left:b.offsetLeft-24})}
+ $('#use').textContent=v[1];$('#cost').textContent=v[2];$('#ask').textContent=v[3];$('#copy').textContent='Copy prompt';$('canvas').setAttribute('aria-label','Live 3D scene: '+v[0]);
+ if(lab)try{$('#note').textContent=await lab.show(k);msg.textContent=''}catch(e){console.error(e);msg.textContent='This scene could not run in your browser.'}}
+const cur=()=>T[location.hash.slice(1)]?location.hash.slice(1):'model';
+nav.onclick=e=>{const k=e.target.dataset.k;if(k){history.replaceState(null,'','#'+k);pick(k)}};addEventListener('hashchange',()=>pick(cur()));
+const label=()=>$('#pause').textContent=lab?.paused?'Play':'Pause';$('#pause').onclick=()=>{if(lab){lab.pause(!lab.paused);label()}};
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#ask').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy it'}};
+$('.stage').addEventListener('pointermove',e=>{if(!ptr)return;const r=$('.stage').getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2)});
+$('.stage').addEventListener('pointerleave',()=>ptr?.set(0,0));
+pick(cur());
+try{const m=await import('./lab.js');ptr=m.pointer;lab=await m.createLab($('canvas'),{reduced});window.lab=lab;label();await pick(cur());window.ready=1}catch(e){console.error(e);window.err=String(e);msg.textContent='The 3D scenes need a browser with WebGL 2 turned on. The notes and prompts below still work.'}
+</script></body></html>

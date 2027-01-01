@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion board</title>
+<meta name="claude:search" content="A review board for website motion. Pick a type in the sidebar, preview any item, tick the ones to keep and compare them side by side. Holds ten animation styles such as clay, anime, pixel art, ink comic, watercolour and toy bricks, plus small interface animations, page effects, 3D techniques render passes from rig to final, a UX dictionary, design tips and 43 UX research and planning techniques. Copies a written brief of everything ticked.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121615);--ink:light-dark(#1d2321,#eceae4);--soft:light-dark(#59625e,#a5ada8);--line:light-dark(#dcdeda,#2c3331);--fill:light-dark(#efeee9,#1e2523);--on:#c03f22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:16px/24px Archivo,system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--on);outline-offset:2px}[hidden]{display:none!important}
+main{display:grid;grid-template-columns:304px minmax(0,1fr);height:100vh;height:100dvh}
+aside{display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-right:1px solid var(--line);min-height:0}
+.top{padding:20px 20px 12px;display:grid;gap:12px}h1{font-size:32px;line-height:1;font-weight:650;letter-spacing:-.03em;margin:0 0 4px}
+.top label{display:grid;gap:4px;font-size:14px;line-height:20px;color:var(--soft)}select,input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;width:100%}
+.all{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}.all button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0 4px;font-size:14px}
+#list{list-style:none;margin:0;padding:0 0 12px;overflow-y:auto;scrollbar-width:thin}#list h2{font-size:14px;line-height:20px;font-weight:650;margin:12px 20px 4px}
+#list li.i{display:flex;align-items:stretch}#list input{appearance:none;width:20px;height:20px;border:1.5px solid var(--soft);border-radius:4px;margin:10px 4px 10px 20px;flex:none;cursor:pointer;position:relative}#list input::after{content:"";position:absolute;inset:-11px -5px -11px -12px}
+#list input:checked{background:var(--on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/16px;border-color:var(--on)}
+#list .n{flex:1;border:0;background:none;text-align:left;padding:8px 20px 8px 8px;min-height:40px}#list .n:hover{background:var(--fill)}#list .n[aria-current=true]{background:var(--ink);color:var(--bg);font-weight:500}
+.foot{border-top:1px solid var(--line);padding:12px 20px;display:grid;gap:8px}.btn{min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:var(--fill);font-weight:500}.btn.main{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.45;cursor:default}
+.view{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);min-height:65px}.seg{display:flex;background:var(--fill);border-radius:8px;padding:4px;gap:2px}.seg button{border:0;background:none;min-height:36px;padding:0 14px;border-radius:6px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar label{display:flex;align-items:center;gap:8px}.bar input[type=range]{width:110px;accent-color:var(--on)}.bar .btn{min-height:44px}
+#bar{grid-row:1}#note{grid-row:3}#stage{grid-row:2;position:relative;overflow:auto;background:var(--fill)}#stage iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.one{position:absolute;inset:0}.one canvas{width:100%;height:100%;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1px;background:var(--bg);min-height:100%;align-content:start}.grid figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden}.grid canvas{width:100%;height:100%;display:block}
+.grid figcaption{position:absolute;left:10px;bottom:10px;display:flex}.grid figcaption button{border:0;border-radius:4px;background:#1d2321;color:#fff;min-height:36px;padding:0 12px}.grid.f{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));grid-auto-rows:minmax(360px,1fr);height:100%}.grid.f figure{aspect-ratio:auto}
+.note{padding:14px 20px 18px;display:grid;grid-template-columns:1fr 1fr 1.7fr auto;gap:8px 28px;align-items:start;border-top:1px solid var(--line)}.note h3{font-size:14px;line-height:20px;font-weight:650;margin:0}.note p{margin:0;color:var(--soft);font-size:15px;line-height:22px}.note.g{display:block}
+#msg{margin:0;padding:40px 24px;max-width:46ch}
+@media(max-width:860px){main{display:flex;flex-direction:column;height:auto}aside{display:contents}.top{order:0;padding:16px}h1{font-size:28px}.view{order:1;display:block}.bar{padding:10px 16px;border-top:1px solid var(--line)}#stage{height:56vh}#stage.long{height:auto;overflow:visible}.note{grid-template-columns:minmax(0,1fr);padding:16px}#list{order:2;overflow:visible;border-top:1px solid var(--line)}.foot{order:3;position:sticky;bottom:0;background:var(--bg);grid-template-columns:1fr 1fr;padding:10px 16px;z-index:3}.foot p{display:none}#list .n{min-height:44px;padding-block:10px}#list input{margin-block:12px}.seg button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<aside>
+<div class="top"><h1>Motion board</h1>
+<label for="type">Type<select id="type"><option value="style">Animation styles</option><option value="ui">Small interactions</option><option value="fx">Page effects</option><option value="3d">3D techniques</option><option value="pass">Render passes</option><option value="ux">UX dictionary</option><option value="tip">Design tips</option><option value="method">UX techniques</option><option value="all">Everything</option><option value="picked">Ticked only</option></select></label>
+<label for="find">Search<input type="search" id="find" placeholder="Name or use"></label>
+<div class="all"><span id="count" aria-live="polite"></span><span><button id="tickall">Tick all</button><button id="clear">Clear</button></span></div></div>
+<ul id="list"></ul>
+<div class="foot"><button class="btn" id="compare" aria-pressed="false">Compare ticked</button><button class="btn main" id="brief">Copy brief</button></div>
+</aside>
+<div class="view">
+<div class="bar" id="bar"><div class="seg" id="acts" role="group" aria-label="Movement"></div><label>Speed<input type="range" id="speed" min="0.25" max="1.5" step="0.05" value="1"></label><button class="btn" id="pause">Pause</button></div>
+<div id="stage"></div>
+<div class="note" id="note"></div>
+</div></main>
+<script type="module">
+import {CATALOG} from './catalog.js';
+const $=q=>document.querySelector(q),h=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},TYPES={style:'Animation styles',ui:'Small interactions',fx:'Page effects','3d':'3D techniques',pass:'Render passes',ux:'UX dictionary',tip:'Design tips',method:'UX techniques'},still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INFO=[['clay','Soft clay'],['cel','Cel anime'],['pixel','Pixel quest'],['vector','Clean vector'],['ink','Ink comic'],['feature','Feature 3D'],['sunday','Sunday toon'],['poly','Polygon pop'],['water','Watercolor tale'],['brick','Brick town']].map(([k,name])=>({id:'style-'+k,key:k,type:'style',name,where:'',cost:'',ask:''}));
+const ITEMS=[...INFO,...CATALOG],get=id=>ITEMS.find(i=>i.id===id);let S=null,ticks=new Set,cur=null,compare=true,action='walk',live=[],t=.9,playing=!still,speed=1;
+try{for(const i of JSON.parse(localStorage.getItem('motion-board')||'[]'))if(get(i))ticks.add(i)}catch{}
+const keep=()=>{try{localStorage.setItem('motion-board',JSON.stringify([...ticks]))}catch{}};
+const shown=()=>{const y=$('#type').value,f=$('#find').value.trim().toLowerCase();return ITEMS.filter(i=>(y==='all'||i.type===y||(y==='picked'&&ticks.has(i.id)))&&(!f||(i.name+' '+i.where+' '+i.ask).toLowerCase().includes(f)))};
+function list(){const L=shown(),box=$('#list'),top=box.scrollTop,multi=new Set(L.map(i=>i.type)).size>1;let last='';box.replaceChildren();for(const i of L){if(multi&&i.type!==last){last=i.type;box.append(h('li',{},h('h2',{textContent:TYPES[i.type]})))}const c=h('input',{type:'checkbox',checked:ticks.has(i.id),ariaLabel:'Tick '+i.name}),n=h('button',{className:'n',textContent:i.name});n.dataset.id=i.id;n.setAttribute('aria-current',!compare&&cur===i.id);c.onchange=()=>{c.checked?ticks.add(i.id):ticks.delete(i.id);keep();counts();if($('#type').value==='picked')list();if(compare)show()};n.onclick=()=>open(i.id);box.append(h('li',{className:'i'},c,n))}if(!L.length)box.append(h('li',{style:'padding:8px 20px',textContent:$('#type').value==='picked'?'Nothing ticked yet.':'No match. Try another word.'}));box.scrollTop=top;counts()}
+const counts=()=>{const n=ticks.size;$('#count').textContent=`${shown().length} shown, ${n} ticked`;$('#brief').disabled=!n;if(!/Copied/.test($('#brief').textContent)||!n)$('#brief').textContent='Copy brief';$('#compare').setAttribute('aria-pressed',compare);$('#compare').classList.toggle('on',compare)};
+const mark=()=>{for(const b of document.querySelectorAll('#list .n'))b.setAttribute('aria-current',!compare&&b.dataset.id===cur)};
+function open(id){cur=id;compare=false;history.replaceState(null,'','#'+id);mark();counts();show();if(innerWidth<=860)$('.view').scrollIntoView({block:'start'})}
+const frame=i=>h('iframe',{src:i.src,name:'embed',title:i.name,loading:'lazy'});
+function clear(){for(const l of live)l.d.destroy?.();live=[];$('#stage').replaceChildren();$('#stage').className=''}
+function canvas(i,host){const c=h('canvas');c.setAttribute('role','img');c.ariaLabel=`${i.name}: an orange sprout character, ${action}`;host.append(c);const s=S[i.key];live.push({c,d:s.make(c),fps:s.fps,last:-1,see:true,i})}
+function note(i){const n=$('#note');n.className='note';const b=h('button',{className:'btn',textContent:'Copy prompt'});b.onclick=()=>copy(i.ask,b,'Copied');n.replaceChildren(...[['Where it fits',i.where],['What it takes',i.cost],['Ask for it like this',i.ask]].map(([a,t])=>h('div',{},h('h3',{textContent:a}),h('p',{textContent:t}))),b)}
+function show(){clear();const st=$('#stage'),y=$('#type').value;let set=compare?[...ticks].map(get).filter(i=>y==='all'||y==='picked'||i.type===y):[get(cur)],auto=false;if(compare&&!set.length&&(y==='style'||y==='all')){set=INFO;auto=true}const styles=set.every(i=>i.type==='style')&&set.length;$('#bar').hidden=!styles;
+ if(compare&&!set.length){st.append(h('p',{id:'msg',textContent:'Tick two or more in the list to see them side by side, or choose a name to open it.'}));$('#note').className='note g';$('#note').replaceChildren(h('p',{textContent:'Nothing ticked in this type yet.'}));return}
+ if(styles&&!S){st.append(h('p',{id:'msg',textContent:'Loading the styles'}));return}
+ if(!compare){note(set[0]);if(styles){const o=h('div',{className:'one'});st.append(o);canvas(set[0],o)}else st.append(frame(set[0]));return}
+ const MAX=4,cut=!styles&&set.length>MAX,use=styles?set:set.slice(0,MAX),g=h('div',{className:'grid'+(styles?'':' f')});st.append(g);st.className='long';for(const i of use){const b=h('button',{textContent:i.name}),f=h('figure');b.onclick=()=>open(i.id);g.append(f);if(i.type==='style')canvas(i,f);else f.append(frame(i));f.append(h('figcaption',{},b))}
+ for(const l of live){l.io=new IntersectionObserver(e=>l.see=e.at(-1).isIntersecting);l.io.observe(l.c)}
+ $('#note').className='note g';$('#note').replaceChildren(h('p',{textContent:cut?`Showing the first ${MAX} of ${set.length} ticked, because these are full live demos. Untick some to see the others.`:auto?'All ten styles, one character, the same movement. Choose a name to open it large, or tick the ones you like.':`${set.length} side by side. Choose a name to open it large.`}))}
+let last=0,bad=new Set;const tick=now=>{const dt=Math.min((now-last)/1000,.05);last=now;if(playing&&!document.hidden)t+=dt*speed;if(!document.hidden)for(const l of live){const k=action+Math.floor(t*Math.min(l.fps,live.length>1?30:60))+l.c.clientWidth+'x'+l.c.clientHeight;if(!l.see||k===l.last||!l.c.clientWidth)continue;l.last=k;try{l.d.draw(t,action)}catch(e){if(!bad.has(l.i.id)){bad.add(l.i.id);console.error(l.i.id,e)}}}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+async function copy(text,b,done){const was=b.textContent;try{await navigator.clipboard.writeText(text);b.textContent=done}catch{b.textContent='Copy was blocked'}setTimeout(()=>{b.textContent=was},1800)}
+$('#brief').onclick=e=>{const by={};for(const id of ticks){const i=get(id);(by[i.type]??=[]).push(i)}copy('Use ui-designer, ui-animator and ui-researcher where they fit. I reviewed the motion board and want these:\n\n'+Object.entries(by).map(([y,L])=>TYPES[y]+'\n'+L.map(i=>`- ${i.name}: ${i.ask}`).join('\n')).join('\n\n')+'\n\nTell me first which of these clash or should not share a page.',e.target,`Copied ${ticks.size}`)};
+$('#type').onchange=()=>{compare=true;cur=null;list();show()};$('#find').oninput=list;$('#tickall').onclick=()=>{for(const i of shown())ticks.add(i.id);keep();list();if(compare)show()};$('#clear').onclick=()=>{for(const i of shown())ticks.delete(i.id);keep();list();if(compare)show()};$('#compare').onclick=()=>{compare=true;mark();counts();show();if(innerWidth<=860)$('.view').scrollIntoView({block:'start'})};
+$('#speed').oninput=e=>{speed=+e.target.value};const pl=()=>$('#pause').textContent=playing?'Pause':'Play';$('#pause').onclick=()=>{playing=!playing;pl()};pl();
+const from=()=>{const i=get(location.hash.slice(1));if(i){if($('#type').value!=='all')$('#type').value=i.type;cur=i.id;compare=false}};addEventListener('hashchange',()=>{from();list();show()});from();list();show();
+try{const m=await import('./styles.js');S=m.STYLES;for(const i of INFO)Object.assign(i,{where:S[i.key].where,cost:S[i.key].cost,ask:S[i.key].ask});$('#acts').append(...Object.entries(m.ACTIONS).map(([k,n])=>{const b=h('button',{textContent:n});b.setAttribute('aria-pressed',k===action);b.onclick=()=>{action=k;t=Math.floor(t/20.4)*20.4+.5;for(const x of $('#acts').children)x.setAttribute('aria-pressed',x===b)};return b}));list();show();window.ready=1}catch(e){console.error(e);window.err=String(e);$('#stage').replaceChildren(h('p',{id:'msg',textContent:'The style previews need WebGL. The other types still work: choose one on the left.'}))}
+</script></body></html>
