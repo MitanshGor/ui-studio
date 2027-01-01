@@ -13,7 +13,7 @@ Describing an animation in words is hard. UI Studio gives Claude a board of 125 
 /plugin install ui-studio@ui-studio
 ```
 
-[Why UI Studio](#why-ui-studio) · [From pick to page](#from-pick-to-page) · [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Setup](#setup) · [Licence](#licence)
+[Why UI Studio](#why-ui-studio) · [Benefits](#benefits) · [From pick to page](#from-pick-to-page) · [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Setup](#setup) · [What's coming](#whats-coming) · [Licence](#licence)
 
 ## Why UI Studio
 
@@ -30,6 +30,21 @@ Describing an animation in words is hard. UI Studio gives Claude a board of 125 
 **It is built for real visitors.** Page effects and small interactions follow reduced-motion settings and can be used by keyboard. 3D scenes fall back to WebGL in browsers without WebGPU.
 
 ![Six of the 3D techniques: cloth, procedural forest, emissive bloom, reflections, particles and a crowd](docs/techniques.jpg)
+
+## Benefits
+
+| You get | Because |
+|---|---|
+| **Less guessing** | You point at a live example instead of hunting for the right words |
+| **One install instead of many** | Research, design, motion, 3D, components and testing tools come together |
+| **Fewer clashing instructions** | One tool leads each job and the others stay quiet |
+| **Code you can keep** | Effects are plain JavaScript and CSS you can read, change and ship |
+| **Pages more people can use** | Accessibility, keyboard, phone sizes and reduced motion are part of the checks |
+| **Honest pages** | Claude is told never to invent customers, reviews or numbers, and to list what is missing |
+| **Cleaner teamwork** | Your look is saved in a `DESIGN.md` file and design tokens, so later pages match |
+| **No lock-in** | Free, MIT licensed, and the labs run on your own computer |
+
+Good for founders without a designer, developers who want better-looking work, designers who want to show motion instead of describing it, and freelancers who need a client to choose quickly.
 
 ## From pick to page
 
@@ -222,6 +237,28 @@ Downloaded tools stay in `~/.ui-studio`. Delete that folder to remove them too.
 | A server shows as failed in `/mcp` | Check `node -v`. For 21st and Figma, sign in there |
 | A lab preview stays empty | Check the connection, and that the browser has graphics acceleration on |
 | Visualize will not start | It needs Node.js 24 |
+
+## What's coming
+
+Plans, not promises. The order may change.
+
+**Next**
+- [ ] A clearer first screen every time: what it is, who it is for, the price and the action
+- [ ] Lighter pages, with a size limit for pictures and 3D
+- [ ] Faster 3D work, with a quick option when a full render is not worth the wait
+- [ ] Safer pinned and scroll effects on phones, so nothing covers the text
+- [ ] One tab per lab on the Motion board
+- [ ] A short video tour of every lab
+
+**Later**
+- [ ] Side-by-side tests on different briefs, with every result published
+- [ ] More page effects, animation styles and small interactions
+- [ ] Starter pages for common products: app launch, shop, portfolio, dashboard
+- [ ] Ready-made React, Vue and Svelte versions of the effects
+- [ ] Live examples for forms, tables, charts and right-to-left layouts
+- [ ] Support for other coding assistants, such as Codex and Cursor
+
+Want something moved up, or missing? [Open an issue](https://github.com/MitanshGor/ui-studio/issues) and say what you would use it for.
 
 ## Help it grow
 
