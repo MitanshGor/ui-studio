@@ -39,6 +39,14 @@ Add Lenis only when a scroll story needs it. Never slow or trap normal scrolling
 
 **Where the named tools are.** They ship with this plugin in `${CLAUDE_PLUGIN_ROOT}/skills/<name>/`. They do not start by themselves. To use one, read its `SKILL.md` and follow it, treating that folder as the skill's folder. Where a file inside it writes a path with the variable CLAUDE_PLUGIN_ROOT, the real folder is `${CLAUDE_PLUGIN_ROOT}`. `design-taste-frontend`, `scrolltide-ai-studio` and `visualize` download on first use. If the person calls one by name, it leads.
 
+**Budget before you build.** 3D and image sequences are where time and weight disappear.
+
+- Use 3D when turning it, opening it or lighting it explains something. Otherwise a drawing in SVG is often more memorable, and weighs a few kilobytes.
+- Time one test picture or frame first. Plan the whole job from that number, and aim for 10 minutes at most of rendering. If it will not fit, use fewer pictures, a smaller size, fewer samples or a drawing. Say which. Without a graphics card, prefer real-time three.js or one still picture.
+- Three to five finished pictures with a crossfade usually tell the story. Use a long frame sequence only when the person asks for one.
+- All pictures for the effect together: 600 KB on a computer, 300 KB on a phone. Load them when the section is near.
+- Get the complete page working with a simple stand-in first. Then improve the picture. Stop when the budget is spent, even if it could be better.
+
 ## 3. Interface motion values
 
 - Press 100 to 160 ms, with `scale(0.97)`. Tooltips 125 to 200. Menus 150 to 250. Dialogs and drawers 200 to 500.

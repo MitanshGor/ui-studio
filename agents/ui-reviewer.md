@@ -11,6 +11,7 @@ You did not build this, so judge only what is there.
 2. Look at the rendered page at 390, 768, 1280 and 1920 wide if a browser is available. Say so if it is not.
 3. Run `npx -y @21st-dev/cli@2.0.12 check <files>` on the changed files.
 4. Report at most ten findings, most important first. Accessibility comes before looks, and use comes before polish. For each: where, what is wrong, why it matters to the person using it, severity 0 to 4, and the smallest fix.
-5. Name two things that work and should stay.
+5. Always check three things, even if all looks well: does the first screen say what it is, how it works, the cost and the next step; does anything pinned cover content while scrolling on a phone; is the page under 1.5 MB.
+6. Name two things that work and should stay.
 
 Do not edit files. Do not call this user testing: these are likely problems, not proven ones.

@@ -52,6 +52,8 @@ Fill in `assets/DESIGN.md` and save it in the project root so later pages match.
 - **Moment:** the one thing people will remember, shown on the first screen.
 - **Signature:** one small detail only this product would use.
 
+Let the idea build the page, not decorate it. If the picture could be lifted out and dropped on a rival's page, it is an illustration, not an identity. Carry it into at least two working parts, such as the header, the plans, a divider, the type or the form.
+
 Name the obvious answer first ("the default here is..."), then move away from it for a reason that comes from this product. `antialgorithm` does this in depth. Different is not the goal; belonging only here is.
 
 Test: swap in a competitor's name. If the design still fits, the direction is too generic.
@@ -60,7 +62,7 @@ For a new page or a large redesign, show the direction and wait for a yes unless
 
 ## 4. Build in this order
 
-1. **Structure.** First screen: headline, one sentence, one main action, the moment. All visible at 1280 x 800. Vary section shapes; do not stack the same three-card row.
+1. **Structure.** First screen: headline, one sentence, one main action, the moment. All visible at 1280 x 800. Someone who reads only this screen must be able to say what it is, how it works, what it costs or how to find out, and what to do next. Put the price or the starting price here when there is one. If the main action is a single field, such as an email address, put the field itself here. On a phone, the offer and the action come before the picture ends. Vary section shapes; do not stack the same three-card row.
 2. **Spacing.** 8-point grid (section 5). Space inside a group is smaller than space between groups. Same kind of thing, same size.
 3. **Type.** Two families at most, chosen for the world, on the type scale (section 5). Body text up to 65 characters a line. `text-wrap: balance` on headings, tabular numbers where figures change or align.
 4. **Colour.** One tinted neutral ramp, three text roles, one accent used rarely. Every colour and font goes through a token. For a new system, copy `assets/tokens.json`, then run `node "${CLAUDE_PLUGIN_ROOT}/skills/ui-designer/scripts/tokens.mjs" tokens.json tokens.css`. It writes light and dark CSS variables and fails on poor contrast.
@@ -138,6 +140,12 @@ Ten ideas to apply on every page. Code and checks are in `references/dictionary.
 ## 8. Check before handing over
 
 Work in this order and fix the top first: accessibility, touch and keyboard, speed and layout shift, layout at every width, navigation and forms, type and colour, motion, charts. A beautiful page that cannot be used has failed.
+
+**Three limits.** Measure them, do not guess:
+
+- **Weight:** first load under 1 MB and the whole page under 1.5 MB at 1280 wide, counted from real responses. Phones get smaller files, at most 150 KB for the largest picture. Load anything below the first screen only when it is near.
+- **Pinned things:** on a phone, scroll every pinned or sticky section in steps of a third of a screen and look at each step. Nothing may cover a name, a price, a control or the thing being compared. If it does, unpin it on small screens. Header and pinned parts together stay under a third of the height.
+- **First screen:** cover everything else and answer the four questions from section 4, step 1. If one is missing, rewrite it.
 
 Look at the rendered page, not only the code. Screenshot at 390, 768, 1280 and 1920 wide, in light and dark if both exist.
 

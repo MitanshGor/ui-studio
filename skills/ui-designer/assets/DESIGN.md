@@ -5,6 +5,8 @@
 - World (place or material):
 - Moment (the one thing to remember):
 - Signature (one small detail):
+- Where the idea does real work (two places or more):
+- Weight limit, and the time allowed for pictures:
 
 - Dials (1 to 10): variety  , motion  , density  
 - Pages that differ, and their files:
