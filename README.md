@@ -13,7 +13,7 @@ Describing an animation in words is hard. UI Studio gives Claude a board of 125 
 /plugin install ui-studio@ui-studio
 ```
 
-[Why UI Studio](#why-ui-studio) · [Benefits](#benefits) · [From pick to page](#from-pick-to-page) · [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Setup](#setup) · [What's coming](#whats-coming) · [Licence](#licence)
+[Why UI Studio](#why-ui-studio) · [Benefits](#benefits) · [Benefits](#benefits) · [From pick to page](#from-pick-to-page) · [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Setup](#setup) · [What's coming](#whats-coming) · [Licence](#licence)
 
 ## Why UI Studio
 
@@ -45,6 +45,21 @@ Describing an animation in words is hard. UI Studio gives Claude a board of 125 
 | **No lock-in** | Free, MIT licensed, and the labs run on your own computer |
 
 Good for founders without a designer, developers who want better-looking work, designers who want to show motion instead of describing it, and freelancers who need a client to choose quickly.
+
+## Benefits
+
+| You get | Because |
+|---|---|
+| **Less guessing** | You see and try an effect before asking for it |
+| **Clearer requests** | Copy brief turns your picks into instructions Claude can follow |
+| **Code that starts from something working** | Effects, interactions and 3D scenes ship as real code, not descriptions |
+| **One install instead of many** | Design, motion, 3D, research, components and five MCP servers come together |
+| **Fewer clashes** | One tool leads each job, and the others wait until called |
+| **Pages more people can use** | Its checklist covers contrast, keyboard use, reduced motion and phone layout before handover |
+| **Honest pages** | It is told never to invent customers, reviews or numbers, and to mark what is missing |
+| **No lock-in** | You keep plain code in your own project. UI Studio's own parts are MIT licensed |
+
+**Good for** solo makers without a designer, developers who want better taste in their UI, designers who want working motion, and teams who want to agree on a look before building.
 
 ## From pick to page
 
@@ -259,6 +274,32 @@ Plans, not promises. The order may change.
 - [ ] Support for other coding assistants, such as Codex and Cursor
 
 Want something moved up, or missing? [Open an issue](https://github.com/MitanshGor/ui-studio/issues) and say what you would use it for.
+
+## What's next
+
+Plans, not promises. Order may change with your feedback.
+
+**Working on now**
+- A stronger first screen: what it is, who does what, the price and the main action, before any effect
+- Lighter pages, with a size limit for pictures and 3D
+- Faster builds when 3D is involved
+- A check that pinned pictures never cover text on phones
+
+**Planned**
+- A demo video of every lab
+- Tabs on the Motion board, one for each lab
+- Links that save and share your picks with a team
+- Your own colours, fonts and logo inside the labs
+- More effects: text animation, page transitions, scroll stories and sound
+- Starter pages for a product launch, portfolio, shop, app and dashboard
+- React, Vue and Svelte versions of the small interactions
+
+**Exploring**
+- Support for Cursor, Codex and other coding agents
+- Published side-by-side tests, with the brief, the pages and the scores
+- Speed results from real phones
+
+Want something sooner, or something else? [Open an issue](https://github.com/MitanshGor/ui-studio/issues).
 
 ## Help it grow
 
