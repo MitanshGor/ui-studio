@@ -43,3 +43,5 @@ Surface habits:
 - Light or dark picked by category instead of the physical use scene (who, where, ambient light).
 
 The floor holds mechanics, not direction. With every check green, spend the page on the committed world; when torn between refined and committed, commit.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

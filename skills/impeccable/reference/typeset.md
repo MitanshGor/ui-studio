@@ -94,3 +94,5 @@ Every variant declares a coarse `scale` parameter and authors its type ramp agai
 ```
 
 Add at most one pairing or weight parameter when it represents a real system choice. Follow [live.md](live.md)'s parameter contract.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

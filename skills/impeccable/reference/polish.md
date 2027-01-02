@@ -47,3 +47,5 @@ ${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable critique-storage clos
 ```
 
 This closes only the snapshot this pass processed; if a newer critique landed meanwhile, its backlog stays live. Never close when no snapshot was read, `snapshot_file` was not retained, or any of them remain.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

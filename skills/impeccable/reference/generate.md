@@ -81,3 +81,5 @@ ${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable live-server stop
 ```
 
 Stopping strips the injected script and reloads once into the accepted design. **Never kill or restart the dev server**, even if Step 2 started it. If the user asks for more variants before you close, skip stopping and run Step 2 for the next element (reusing the helper). If interrupted or unsure of state, run `${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable live-status` and `live-resume` (`.impeccable/live/sessions/` is canonical).
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

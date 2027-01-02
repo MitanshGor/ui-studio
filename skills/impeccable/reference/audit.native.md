@@ -151,3 +151,5 @@ ${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable audit-storage write '
 ```
 
 The helper prints the path it wrote, which you mention in one line; `REPORTS OFF:` means the project opted out, and you mention nothing. Saving never replaces delivering: the user reads the report in chat first.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

@@ -45,3 +45,5 @@ Every raster region's plate is produced in the plates phase, before any page cod
 Convert images with a converter reported by `impeccable generate-image` or `impeccable embed-prompt` (the `IMAGE_TOOLS` line); probe only when it reported none, at most once per session, never per image.
 
 Return to [new-work.md](new-work.md) for the direction contract, the phased build, and the finishing pass.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

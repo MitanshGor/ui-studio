@@ -1,0 +1,40 @@
+name: Something is broken
+description: A lab, skill, server or command does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened?"
+      description: "What you did, what you expected and what you got. Add a screenshot if it is visual."
+    validations: { required: true }
+  - type: dropdown
+    id: part
+    attributes:
+      label: "Which part?"
+      options:
+        - Labs
+        - A skill
+        - Setup or install
+        - An MCP server
+        - README or docs
+        - Not sure
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: "UI Studio version"
+      description: "Run: claude plugin list"
+      placeholder: "1.2.2"
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes:
+      label: "Computer and browser"
+      placeholder: "macOS 15, Chrome, Node 22"
+  - type: textarea
+    id: log
+    attributes:
+      label: "Error message"
+      description: "Remove any keys or private details first."
+      render: "text"

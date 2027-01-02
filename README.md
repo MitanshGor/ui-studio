@@ -15,22 +15,31 @@ Describing an animation in words is hard. UI Studio gives Claude a board of 125 
 /plugin install ui-studio@ui-studio
 ```
 
-[Why UI Studio](#why-ui-studio) · [Benefits](#benefits) · [From pick to page](#from-pick-to-page) · [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Setup](#setup) · [What's next](#whats-next) · [Licence](#licence)
+[Example](#example-output) · [Why UI Studio](#why-ui-studio) · [Benefits](#benefits) · [From pick to page](#from-pick-to-page) · [Install](#install) · [Try it](#try-it) · [What's inside](#whats-inside) · [Labs](#labs) · [Setup](#setup) · [What's next](#whats-next) · [Licence](#licence)
 
 
 ## Example output
 
-Want to see what a finished build looks like when UI Studio handles layout, motion, UX, and 3D together?
+One 195-word brief, no photos, 35 minutes. Claude modelled the bike in 273 lines of code, rendered it, and built the page around it.
 
-[Open the live example artifact →](https://claude.ai/artifact/CJsXRvHevzirpQGe1iyB8E)
+**[Open the live page](https://claude.ai/artifact/CJsXRvHevzirpQGe1iyB8E)** and scroll to "The mechanic comes to you".
 
-This single output brings together:
-- **UI & UX structure** — clear hierarchy, spacing, and responsive layout
-- **Motion & animations** — smooth transitions and small interactions built with reduced-motion support
-- **3D render techniques & effects** — working shaders/scenes and visual effects rather than static mockups
-- **User science** — flows and decisions grounded in research principles
+[![The Ferrule home page: a teal 3D bike on a yellow background, with the headline We service your bike while you work](docs/example-ferrule.jpg)](https://claude.ai/artifact/CJsXRvHevzirpQGe1iyB8E)
 
-*Built straight from a UI Studio brief—no manual patching required.*
+![The 3D bike coming apart into frame, wheels, gears, chain and brakes, then going back together](docs/example-bike.webp)
+
+| What | Where to see it |
+|---|---|
+| **3D rendering** | The bike, its parts and the close-up of the metal cap. Modelled and lit in Blender, then saved as web pictures |
+| **Signature effect** | The bike comes apart as you read how a visit works. Press the button halfway and it turns back |
+| **Motion** | A black cable runs down beside the steps as you go. Nothing else moves without a reason |
+| **Interaction** | Choose a plan and the bike recolours to show the parts it covers. Your choice carries into the form |
+| **Visual hierarchy** | One headline, one picture and one main button on the first screen |
+| **UX principles** | Short choices, large press areas, and form errors that say how to fix them |
+| **Accessibility** | Works by keyboard, and with reduced motion the bike jumps straight to its final state |
+| **Honest content** | No invented reviews. The form says it is not connected |
+
+Nothing was edited by hand afterwards. Ferrule is a made-up brand, and no user research was run for it. The page was made with version 1.1.1.
 
 ## Why UI Studio
 
@@ -47,9 +56,6 @@ This single output brings together:
 **It is built for real visitors.** Page effects and small interactions follow reduced-motion settings and can be used by keyboard. 3D scenes fall back to WebGL in browsers without WebGPU.
 
 ![Six of the 3D techniques: cloth, procedural forest, emissive bloom, reflections, particles and a crowd](docs/techniques.jpg)
-
-
-
 
 ## Benefits
 
@@ -287,6 +293,8 @@ These are plans, not promises. Want something sooner, or something else? [Open a
 ## Help it grow
 
 If UI Studio helps you, star the repo so others can find it. Built something with it, or found a bug? [Open an issue](https://github.com/MitanshGor/ui-studio/issues) with a link or a screenshot.
+
+Want to add an effect, a style or a fix? Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md). Report security problems as [`SECURITY.md`](SECURITY.md) explains.
 
 ## Licence
 

@@ -7,6 +7,7 @@ argument-hint: "[shape · audit|critique · animate|bolder|colorize|delight|layo
 license: Apache 2.0
 disable-model-invocation: true
 ---
+<!-- Changed for UI Studio: folder paths and a note about them. Original: github.com/pbakaus/impeccable (Apache 2.0). -->
 
 Reference files write this plugin's folder as the variable CLAUDE_PLUGIN_ROOT. The real folder is `${CLAUDE_PLUGIN_ROOT}`. If the shell does not know the variable, use the real folder.
 

@@ -104,3 +104,5 @@ Act on the disposition. **recapture:** repair the named evidence and request a f
 - Removing an animation would lose meaning or authored character, not merely decoration.
 
 When motion earns its place, hand off to `/impeccable polish` for the final pass.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

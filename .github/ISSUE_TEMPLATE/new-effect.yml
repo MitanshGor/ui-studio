@@ -1,0 +1,39 @@
+name: Suggest an effect or lab
+description: A new effect, style, technique or lab page
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: "What is it called?"
+    validations: { required: true }
+  - type: textarea
+    id: where
+    attributes:
+      label: "Where would a real page use it?"
+      description: "The product and the moment it helps with."
+    validations: { required: true }
+  - type: textarea
+    id: example
+    attributes:
+      label: "Example"
+      description: "A link, recording or sketch. Say who made it."
+  - type: dropdown
+    id: type
+    attributes:
+      label: "Type"
+      options:
+        - Page effect
+        - Small interaction
+        - 3D technique
+        - Animation style
+        - Render pass
+        - UX term or technique
+        - Something else
+    validations: { required: true }
+  - type: checkboxes
+    id: build
+    attributes:
+      label: "Building it"
+      options:
+        - { label: I would like to build this }

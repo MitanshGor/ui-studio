@@ -197,3 +197,5 @@ For projects with no visual system yet, produce a user-chosen directional scaffo
 - Lead with descriptive language and place exact technical values in parentheses ("Gently curved edges (8px radius)" rather than raw class names like `rounded-lg`), explaining where and why each token is used.
 - Use **Named Rules** (`**The [Name] Rule.**`) for memorable visual doctrines, hard language for real invariants, softer language for provisional choices, and grounded one-sentence audit tests where evidence is solid.
 - Never duplicate `PRODUCT.md` content or redefine frontmatter token values in prose.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

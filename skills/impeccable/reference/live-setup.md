@@ -95,3 +95,5 @@ Targets: Next.js inline `headers()` in `next.config.*`, and Nuxt `routeRules['/*
 If the user declined the CSP patch and later reports live failing, delete `cspChecked` from `.impeccable/live/config.json` and re-run `impeccable live` to prompt again.
 
 After setup, re-run `impeccable live`.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

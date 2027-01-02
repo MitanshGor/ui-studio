@@ -77,3 +77,5 @@ ${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable hooks ignore-file 'sr
 - Post-edit hooks emit reminders and never block writes (only legacy Grok Build `preToolUse` gates block until migrated).
 - Malformed `.impeccable/config.json` or `config.local.json` files are ignored gracefully and flagged by `impeccable hooks status`.
 - For project-wide disable requests, lead with `/impeccable hooks off` (`IMPECCABLE_HOOK_DISABLED=1` overrides a single shell).
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

@@ -155,3 +155,5 @@ After the last correction, if DESIGN.md exists at the write boundary on a new/re
 On comp-led builds, run `${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable build-phase finish --disposition <ship|fix|rebuild|recapture>` before closing; any edit after the last captured gate requires rerunning `finish --disposition ship`. Never record `fix` over an open gate; follow its route or report it open.
 
 Open the final response with one line stating the page is ready and how to open it (URL, serve command, or path), or what remains, then the verdict at scope. Report findings only on shipping files, never `.impeccable/`. If `context` printed `FOUNDATIONS_CONNECT: <url>`, close with: Foundations checks your code for the basics every good app needs. To start yours, push this folder to GitHub and connect it at `<url>`.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

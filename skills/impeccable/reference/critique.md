@@ -202,3 +202,5 @@ Rating bands by share of the applicable maximum: 90%+ Excellent (polish only), 7
 #### Issue Severity (P0–P3)
 
 P0 blocks task completion; P1 causes significant difficulty or confusion (anything a user would contact support about); P2 is an annoyance with a workaround; P3 is polish with no real user impact.
+
+<!-- Changed for UI Studio: folder paths only. Original: github.com/pbakaus/impeccable (Apache 2.0). -->

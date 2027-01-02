@@ -20,9 +20,15 @@ The MIT licence in `LICENSE` does not cover the parts below. They belong to othe
 | 21st | github.com/21st-dev/magic-mcp | `94ae77ce43bb` | ISC | `21st`, `21st-design-sync`, `21st-registry`, `21st-video` |
 | Astryx | github.com/facebook/astryx | `d83c59ee1feb` | MIT | `astryx` |
 
-**Changes made:** every included skill was set to run only when called. In Impeccable, folder paths were updated for this plugin and a short note about them was added. In antialgorithm, pictures and translations were left out. Nothing else was changed.
+**Changes made:** every included skill was set to run only when called. In Impeccable, folder paths were updated in 23 files and a short note about them was added to `SKILL.md`; each changed file says so. In antialgorithm, pictures and translations were left out. Nothing else was changed.
 
 Unslop was created by Damir Sokolovsky (https://x.com/heydamir) and is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Keep this credit in any copy.
+
+Hallmark's theme screenshots show photographs from Wikimedia Commons. Each photograph keeps its own licence (CC0, public domain, CC BY or CC BY-SA). Sources are listed in `skills/hallmark/scripts/photos.json`.
+
+## Pictures, models and fonts
+
+The pictures in `labs/` and `docs/`, and the 3D scenes they show, were made in code for this plugin. No font, 3D model, motion capture file or texture by anyone else is included in UI Studio's own parts.
 
 ## Ideas adapted
 
